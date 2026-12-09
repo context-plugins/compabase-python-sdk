@@ -1,0 +1,43 @@
+from __future__ import annotations
+
+from typing import Any
+
+from typing_extensions import NotRequired, TypedDict
+
+from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
+from .change import Change, ChangeDict
+from .company1 import Company1, Company1Dict
+from .enums.event import EventOrStr
+
+
+class WatchlistWebhookEvent(SdkBaseModel):
+    """Payload POSTed to your webhook URL when a watched company changes."""
+
+    event: EventOrStr
+    company: Company1
+    detected_at: RFC3339DateTime
+    changes: Optional[list[Change]] = UNSET
+    """Field-level changes, when the event has them."""
+
+    registry: Optional[str] = UNSET
+    """Source register for registry events (e.g. KRZ, MSiG, BZP)."""
+
+    delta: Optional[float] = UNSET
+    """Change of the register counter for registry events."""
+
+    filing: Optional[dict[str, Any]] = UNSET
+    """Newly filed financial statement (financials_updated)."""
+
+    news: Optional[list[dict[str, Any]]] = UNSET
+    """Newest articles (company_news)."""
+
+
+class WatchlistWebhookEventDict(TypedDict):
+    event: EventOrStr
+    company: Company1Dict
+    detected_at: RFC3339DateTime
+    changes: NotRequired[list[ChangeDict]]
+    registry: NotRequired[str]
+    delta: NotRequired[float]
+    filing: NotRequired[dict[str, Any]]
+    news: NotRequired[list[dict[str, Any]]]
