@@ -1,6 +1,5 @@
 from . import enums
 from .change import Change, ChangeDict
-from .companies_export_response import CompaniesExportResponse, CompaniesExportResponseDict
 from .companies_krs_beneficiaries_response import (
     CompaniesKrsBeneficiariesResponse,
     CompaniesKrsBeneficiariesResponseDict,
@@ -37,18 +36,15 @@ from .companies_krs_waste_registry_response import (
     CompaniesKrsWasteRegistryResponse,
     CompaniesKrsWasteRegistryResponseDict,
 )
-from .companies_response import CompaniesResponse, CompaniesResponseDict
 from .company import Company, CompanyDict
-from .company1 import Company1, Company1Dict
+from .company_compabase_watchlist_api import CompanyCompabaseWatchlistApi, CompanyCompabaseWatchlistApiDict
 from .company_count_response import CompanyCountResponse, CompanyCountResponseDict
 from .company_list_item import CompanyListItem, CompanyListItemDict
 from .company_list_pagination import CompanyListPagination, CompanyListPaginationDict
 from .company_list_response import CompanyListResponse, CompanyListResponseDict
 from .data import Data, DataDict
-from .data_variant_zsmzsg import DataVariantZsmzsg, DataVariantZsmzsgDict
 from .entry import Entry, EntryDict
 from .error import Error, ErrorDict
-from .error_data import ErrorData, ErrorDataDict
 from .error_response import ErrorResponse, ErrorResponseDict
 from .error_response_error import ErrorResponseError, ErrorResponseErrorDict
 from .health_response import HealthResponse, HealthResponseDict
@@ -57,7 +53,6 @@ from .measures_i18_n import MeasuresI18N, MeasuresI18NDict
 from .person_connections_response import PersonConnectionsResponse, PersonConnectionsResponseDict
 from .person_search_item import PersonSearchItem, PersonSearchItemDict
 from .persons_search_response import PersonsSearchResponse, PersonsSearchResponseDict
-from .position import Position, PositionDict
 from .relationship import Relationship, RelationshipDict
 from .sanctions import Sanctions, SanctionsDict
 from .usage_response import UsageResponse, UsageResponseDict
@@ -68,8 +63,6 @@ __all__ = [
     "enums",
     "Change",
     "ChangeDict",
-    "CompaniesExportResponse",
-    "CompaniesExportResponseDict",
     "CompaniesKrsBeneficiariesResponse",
     "CompaniesKrsBeneficiariesResponseDict",
     "CompaniesKrsCourtGazetteResponse",
@@ -100,11 +93,9 @@ __all__ = [
     "CompaniesKrsTendersResponseDict",
     "CompaniesKrsWasteRegistryResponse",
     "CompaniesKrsWasteRegistryResponseDict",
-    "CompaniesResponse",
-    "CompaniesResponseDict",
     "Company",
-    "Company1",
-    "Company1Dict",
+    "CompanyCompabaseWatchlistApi",
+    "CompanyCompabaseWatchlistApiDict",
     "CompanyCountResponse",
     "CompanyCountResponseDict",
     "CompanyDict",
@@ -116,13 +107,9 @@ __all__ = [
     "CompanyListResponseDict",
     "Data",
     "DataDict",
-    "DataVariantZsmzsg",
-    "DataVariantZsmzsgDict",
     "Entry",
     "EntryDict",
     "Error",
-    "ErrorData",
-    "ErrorDataDict",
     "ErrorDict",
     "ErrorResponse",
     "ErrorResponseDict",
@@ -140,8 +127,6 @@ __all__ = [
     "PersonSearchItemDict",
     "PersonsSearchResponse",
     "PersonsSearchResponseDict",
-    "Position",
-    "PositionDict",
     "Relationship",
     "RelationshipDict",
     "Sanctions",

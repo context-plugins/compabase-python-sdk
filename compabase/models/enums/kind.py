@@ -5,10 +5,9 @@ from ...core import open_enum_validator
 
 
 class Kind(str, Enum):
-    """``person`` = a person linked to the company (board, proxy, owner, beneficial owner)."""
-
-    ENTITY = "entity"
-    PERSON = "person"
+    SUPPLIES = "supplies"
+    SERVICES = "services"
+    WORKS = "works"
 
     __str__ = str.__str__
 

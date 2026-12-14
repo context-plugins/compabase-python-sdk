@@ -2,44 +2,9 @@
 
 # Registers — operations
 
-Accessor: `client.registers` · Source: `compabase/apis/registers.py` · 35 operations
+Accessor: `client.registers` · Source: `compabase/apis/registers.py` · 22 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded, and an operation with no table mentions nothing but builtins and those.
-
-### client.registers.get_ceidg_nip_by_nip_facilities
-
-- **Route**: `GET /ceidg/nip/{nip}/facilities`
-- **Auth**: `api_key_auth` OR `bearer_auth`
-- **Signature**: `def get_ceidg_nip_by_nip_facilities(nip: str, *, request_options: RequestOptionsOrDict | None = None)`
-  - required, positional: `nip`
-- **Params**: `nip` — path
-- **Returns (parsed)**: `dict[str, Any]`
-- **Returns (raw)**: `ApiResult[dict[str, Any], GetCeidgNipByNipFacilitiesErrorBody]`
-- **Error**: `GetCeidgNipByNipFacilitiesErrorBody` — **Case A (typed)**
-- **Error arms**: `ErrorResponse` [400, 401, 404, 429] · `RawError` [anything unmapped]
-
-| Type | Source |
-| --- | --- |
-| `GetCeidgNipByNipFacilitiesErrorBody` | `compabase/errors/get_ceidg_nip_by_nip_facilities_error.py` |
-| `ErrorResponse` | `compabase/models/error_response.py` |
-
-### client.registers.get_ceidg_nip_by_nip_market_environment
-
-- **Route**: `GET /ceidg/nip/{nip}/market-environment`
-- **Auth**: `api_key_auth` OR `bearer_auth`
-- **Signature**: `def get_ceidg_nip_by_nip_market_environment(nip: str, *, lang: LangVariantImzanoOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
-  - required, positional: `nip`
-- **Params**: `nip` — path · `lang` — query
-- **Returns (parsed)**: `dict[str, Any]`
-- **Returns (raw)**: `ApiResult[dict[str, Any], GetCeidgNipByNipMarketEnvironmentErrorBody]`
-- **Error**: `GetCeidgNipByNipMarketEnvironmentErrorBody` — **Case A (typed)**
-- **Error arms**: `ErrorResponse` [401] · `RawError` [404, anything unmapped]
-
-| Type | Source |
-| --- | --- |
-| `LangVariantImzanoOrStr` | `compabase/models/enums/lang_variant_imzano.py` |
-| `GetCeidgNipByNipMarketEnvironmentErrorBody` | `compabase/errors/get_ceidg_nip_by_nip_market_environment_error.py` |
-| `ErrorResponse` | `compabase/models/error_response.py` |
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.registers.get_ceidg_nip_by_nip_nfz_queues
 
@@ -75,23 +40,6 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `GetCeidgNipByNipProcurementCounterpartiesErrorBody` | `compabase/errors/get_ceidg_nip_by_nip_procurement_counterparties_error.py` |
 | `ErrorResponse` | `compabase/models/error_response.py` |
 
-### client.registers.get_ceidg_nip_by_nip_transport_licenses
-
-- **Route**: `GET /ceidg/nip/{nip}/transport-licenses`
-- **Auth**: `api_key_auth` OR `bearer_auth`
-- **Signature**: `def get_ceidg_nip_by_nip_transport_licenses(nip: str, *, request_options: RequestOptionsOrDict | None = None)`
-  - required, positional: `nip`
-- **Params**: `nip` — path
-- **Returns (parsed)**: `dict[str, Any]`
-- **Returns (raw)**: `ApiResult[dict[str, Any], GetCeidgNipByNipTransportLicensesErrorBody]`
-- **Error**: `GetCeidgNipByNipTransportLicensesErrorBody` — **Case A (typed)**
-- **Error arms**: `ErrorResponse` [400, 401, 404, 429] · `RawError` [anything unmapped]
-
-| Type | Source |
-| --- | --- |
-| `GetCeidgNipByNipTransportLicensesErrorBody` | `compabase/errors/get_ceidg_nip_by_nip_transport_licenses_error.py` |
-| `ErrorResponse` | `compabase/models/error_response.py` |
-
 ### client.registers.get_ceidg_nip_by_nip_website_facts
 
 - **Route**: `GET /ceidg/nip/{nip}/website-facts`
@@ -108,17 +56,6 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | --- | --- |
 | `GetCeidgNipByNipWebsiteFactsErrorBody` | `compabase/errors/get_ceidg_nip_by_nip_website_facts_error.py` |
 | `ErrorResponse` | `compabase/models/error_response.py` |
-
-### client.registers.get_companies_krs_by_krs_articles
-
-- **Route**: `GET /companies/krs/{krs}/articles`
-- **Auth**: `api_key_auth` OR `bearer_auth`
-- **Signature**: `def get_companies_krs_by_krs_articles(krs: str, *, request_options: RequestOptionsOrDict | None = None)`
-  - required, positional: `krs`
-- **Params**: `krs` — path
-- **Returns (parsed)**: `dict[str, Any]`
-- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
-- **Error**: `RawError` — **Case B**
 
 ### client.registers.get_companies_krs_by_krs_beneficiaries
 
@@ -138,23 +75,6 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `GetCompaniesKrsByKrsBeneficiariesErrorBody` | `compabase/errors/get_companies_krs_by_krs_beneficiaries_error.py` |
 | `ErrorResponse` | `compabase/models/error_response.py` |
 
-### client.registers.get_companies_krs_by_krs_corporate_tax
-
-- **Route**: `GET /companies/krs/{krs}/corporate-tax`
-- **Auth**: `api_key_auth` OR `bearer_auth`
-- **Signature**: `def get_companies_krs_by_krs_corporate_tax(krs: str, *, request_options: RequestOptionsOrDict | None = None)`
-  - required, positional: `krs`
-- **Params**: `krs` — path
-- **Returns (parsed)**: `dict[str, Any]`
-- **Returns (raw)**: `ApiResult[dict[str, Any], GetCompaniesKrsByKrsCorporateTaxErrorBody]`
-- **Error**: `GetCompaniesKrsByKrsCorporateTaxErrorBody` — **Case A (typed)**
-- **Error arms**: `ErrorResponse` [400, 401, 404, 429] · `RawError` [anything unmapped]
-
-| Type | Source |
-| --- | --- |
-| `GetCompaniesKrsByKrsCorporateTaxErrorBody` | `compabase/errors/get_companies_krs_by_krs_corporate_tax_error.py` |
-| `ErrorResponse` | `compabase/models/error_response.py` |
-
 ### client.registers.get_companies_krs_by_krs_court_gazette
 
 - **Route**: `GET /companies/krs/{krs}/court-gazette`
@@ -162,14 +82,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_companies_krs_by_krs_court_gazette(krs: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `krs`
 - **Params**: `krs` — path
-- **Returns (parsed)**: `CompaniesKrsBeneficiariesResponse`
-- **Returns (raw)**: `ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsCourtGazetteErrorBody]`
+- **Returns (parsed)**: `CompaniesKrsCourtGazetteResponse`
+- **Returns (raw)**: `ApiResult[CompaniesKrsCourtGazetteResponse, GetCompaniesKrsByKrsCourtGazetteErrorBody]`
 - **Error**: `GetCompaniesKrsByKrsCourtGazetteErrorBody` — **Case A (typed)**
 - **Error arms**: `ErrorResponse` [400, 401, 404, 429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `CompaniesKrsBeneficiariesResponse` | `compabase/models/companies_krs_beneficiaries_response.py` |
+| `CompaniesKrsCourtGazetteResponse` | `compabase/models/companies_krs_court_gazette_response.py` |
 | `GetCompaniesKrsByKrsCourtGazetteErrorBody` | `compabase/errors/get_companies_krs_by_krs_court_gazette_error.py` |
 | `ErrorResponse` | `compabase/models/error_response.py` |
 
@@ -180,14 +100,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_companies_krs_by_krs_energy_licenses(krs: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `krs`
 - **Params**: `krs` — path
-- **Returns (parsed)**: `CompaniesKrsBeneficiariesResponse`
-- **Returns (raw)**: `ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsEnergyLicensesErrorBody]`
+- **Returns (parsed)**: `CompaniesKrsEnergyLicensesResponse`
+- **Returns (raw)**: `ApiResult[CompaniesKrsEnergyLicensesResponse, GetCompaniesKrsByKrsEnergyLicensesErrorBody]`
 - **Error**: `GetCompaniesKrsByKrsEnergyLicensesErrorBody` — **Case A (typed)**
 - **Error arms**: `ErrorResponse` [400, 401, 404, 429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `CompaniesKrsBeneficiariesResponse` | `compabase/models/companies_krs_beneficiaries_response.py` |
+| `CompaniesKrsEnergyLicensesResponse` | `compabase/models/companies_krs_energy_licenses_response.py` |
 | `GetCompaniesKrsByKrsEnergyLicensesErrorBody` | `compabase/errors/get_companies_krs_by_krs_energy_licenses_error.py` |
 | `ErrorResponse` | `compabase/models/error_response.py` |
 
@@ -198,14 +118,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_companies_krs_by_krs_eu_funds(krs: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `krs`
 - **Params**: `krs` — path
-- **Returns (parsed)**: `CompaniesKrsBeneficiariesResponse`
-- **Returns (raw)**: `ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsEuFundsErrorBody]`
+- **Returns (parsed)**: `CompaniesKrsEuFundsResponse`
+- **Returns (raw)**: `ApiResult[CompaniesKrsEuFundsResponse, GetCompaniesKrsByKrsEuFundsErrorBody]`
 - **Error**: `GetCompaniesKrsByKrsEuFundsErrorBody` — **Case A (typed)**
 - **Error arms**: `ErrorResponse` [400, 401, 404, 429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `CompaniesKrsBeneficiariesResponse` | `compabase/models/companies_krs_beneficiaries_response.py` |
+| `CompaniesKrsEuFundsResponse` | `compabase/models/companies_krs_eu_funds_response.py` |
 | `GetCompaniesKrsByKrsEuFundsErrorBody` | `compabase/errors/get_companies_krs_by_krs_eu_funds_error.py` |
 | `ErrorResponse` | `compabase/models/error_response.py` |
 
@@ -216,32 +136,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_companies_krs_by_krs_eu_grants(krs: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `krs`
 - **Params**: `krs` — path
-- **Returns (parsed)**: `CompaniesKrsBeneficiariesResponse`
-- **Returns (raw)**: `ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsEuGrantsErrorBody]`
+- **Returns (parsed)**: `CompaniesKrsEuGrantsResponse`
+- **Returns (raw)**: `ApiResult[CompaniesKrsEuGrantsResponse, GetCompaniesKrsByKrsEuGrantsErrorBody]`
 - **Error**: `GetCompaniesKrsByKrsEuGrantsErrorBody` — **Case A (typed)**
 - **Error arms**: `ErrorResponse` [400, 401, 404, 429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `CompaniesKrsBeneficiariesResponse` | `compabase/models/companies_krs_beneficiaries_response.py` |
+| `CompaniesKrsEuGrantsResponse` | `compabase/models/companies_krs_eu_grants_response.py` |
 | `GetCompaniesKrsByKrsEuGrantsErrorBody` | `compabase/errors/get_companies_krs_by_krs_eu_grants_error.py` |
-| `ErrorResponse` | `compabase/models/error_response.py` |
-
-### client.registers.get_companies_krs_by_krs_facilities
-
-- **Route**: `GET /companies/krs/{krs}/facilities`
-- **Auth**: `api_key_auth` OR `bearer_auth`
-- **Signature**: `def get_companies_krs_by_krs_facilities(krs: str, *, request_options: RequestOptionsOrDict | None = None)`
-  - required, positional: `krs`
-- **Params**: `krs` — path
-- **Returns (parsed)**: `dict[str, Any]`
-- **Returns (raw)**: `ApiResult[dict[str, Any], GetCompaniesKrsByKrsFacilitiesErrorBody]`
-- **Error**: `GetCompaniesKrsByKrsFacilitiesErrorBody` — **Case A (typed)**
-- **Error arms**: `ErrorResponse` [400, 401, 404, 429] · `RawError` [anything unmapped]
-
-| Type | Source |
-| --- | --- |
-| `GetCompaniesKrsByKrsFacilitiesErrorBody` | `compabase/errors/get_companies_krs_by_krs_facilities_error.py` |
 | `ErrorResponse` | `compabase/models/error_response.py` |
 
 ### client.registers.get_companies_krs_by_krs_filing_timeliness
@@ -251,14 +154,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_companies_krs_by_krs_filing_timeliness(krs: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `krs`
 - **Params**: `krs` — path
-- **Returns (parsed)**: `CompaniesKrsBeneficiariesResponse`
-- **Returns (raw)**: `ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsFilingTimelinessErrorBody]`
+- **Returns (parsed)**: `CompaniesKrsFilingTimelinessResponse`
+- **Returns (raw)**: `ApiResult[CompaniesKrsFilingTimelinessResponse, GetCompaniesKrsByKrsFilingTimelinessErrorBody]`
 - **Error**: `GetCompaniesKrsByKrsFilingTimelinessErrorBody` — **Case A (typed)**
 - **Error arms**: `ErrorResponse` [400, 401, 404, 429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `CompaniesKrsBeneficiariesResponse` | `compabase/models/companies_krs_beneficiaries_response.py` |
+| `CompaniesKrsFilingTimelinessResponse` | `compabase/models/companies_krs_filing_timeliness_response.py` |
 | `GetCompaniesKrsByKrsFilingTimelinessErrorBody` | `compabase/errors/get_companies_krs_by_krs_filing_timeliness_error.py` |
 | `ErrorResponse` | `compabase/models/error_response.py` |
 
@@ -269,14 +172,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_companies_krs_by_krs_financial_licenses(krs: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `krs`
 - **Params**: `krs` — path
-- **Returns (parsed)**: `CompaniesKrsBeneficiariesResponse`
-- **Returns (raw)**: `ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsFinancialLicensesErrorBody]`
+- **Returns (parsed)**: `CompaniesKrsFinancialLicensesResponse`
+- **Returns (raw)**: `ApiResult[CompaniesKrsFinancialLicensesResponse, GetCompaniesKrsByKrsFinancialLicensesErrorBody]`
 - **Error**: `GetCompaniesKrsByKrsFinancialLicensesErrorBody` — **Case A (typed)**
 - **Error arms**: `ErrorResponse` [400, 401, 404, 429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `CompaniesKrsBeneficiariesResponse` | `compabase/models/companies_krs_beneficiaries_response.py` |
+| `CompaniesKrsFinancialLicensesResponse` | `compabase/models/companies_krs_financial_licenses_response.py` |
 | `GetCompaniesKrsByKrsFinancialLicensesErrorBody` | `compabase/errors/get_companies_krs_by_krs_financial_licenses_error.py` |
 | `ErrorResponse` | `compabase/models/error_response.py` |
 
@@ -304,33 +207,16 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_companies_krs_by_krs_insolvency(krs: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `krs`
 - **Params**: `krs` — path
-- **Returns (parsed)**: `CompaniesKrsBeneficiariesResponse`
-- **Returns (raw)**: `ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsInsolvencyErrorBody]`
+- **Returns (parsed)**: `CompaniesKrsInsolvencyResponse`
+- **Returns (raw)**: `ApiResult[CompaniesKrsInsolvencyResponse, GetCompaniesKrsByKrsInsolvencyErrorBody]`
 - **Error**: `GetCompaniesKrsByKrsInsolvencyErrorBody` — **Case A (typed)**
 - **Error arms**: `ErrorResponse` [400, 401, 404, 429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `CompaniesKrsBeneficiariesResponse` | `compabase/models/companies_krs_beneficiaries_response.py` |
+| `CompaniesKrsInsolvencyResponse` | `compabase/models/companies_krs_insolvency_response.py` |
 | `GetCompaniesKrsByKrsInsolvencyErrorBody` | `compabase/errors/get_companies_krs_by_krs_insolvency_error.py` |
 | `ErrorResponse` | `compabase/models/error_response.py` |
-
-### client.registers.get_companies_krs_by_krs_market_environment
-
-- **Route**: `GET /companies/krs/{krs}/market-environment`
-- **Auth**: `api_key_auth` OR `bearer_auth`
-- **Signature**: `def get_companies_krs_by_krs_market_environment(krs: str, *, lang: LangVariantImzanoOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
-  - required, positional: `krs`
-- **Params**: `krs` — path · `lang` — query
-- **Returns (parsed)**: `dict[str, Any]`
-- **Returns (raw)**: `ApiResult[dict[str, Any], GetCompaniesKrsByKrsMarketEnvironmentErrorBody]`
-- **Error**: `GetCompaniesKrsByKrsMarketEnvironmentErrorBody` — **Case A (typed)**
-- **Error arms**: `RawError` [404, anything unmapped]
-
-| Type | Source |
-| --- | --- |
-| `LangVariantImzanoOrStr` | `compabase/models/enums/lang_variant_imzano.py` |
-| `GetCompaniesKrsByKrsMarketEnvironmentErrorBody` | `compabase/errors/get_companies_krs_by_krs_market_environment_error.py` |
 
 ### client.registers.get_companies_krs_by_krs_nfz_contracts
 
@@ -373,27 +259,16 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_companies_krs_by_krs_procurement_counterparties(krs: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `krs`
 - **Params**: `krs` — path
-- **Returns (parsed)**: `CompaniesKrsBeneficiariesResponse`
-- **Returns (raw)**: `ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsProcurementCounterpartiesErrorBody]`
+- **Returns (parsed)**: `CompaniesKrsProcurementCounterpartiesResponse`
+- **Returns (raw)**: `ApiResult[CompaniesKrsProcurementCounterpartiesResponse, GetCompaniesKrsByKrsProcurementCounterpartiesErrorBody]`
 - **Error**: `GetCompaniesKrsByKrsProcurementCounterpartiesErrorBody` — **Case A (typed)**
 - **Error arms**: `ErrorResponse` [400, 401, 404, 429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `CompaniesKrsBeneficiariesResponse` | `compabase/models/companies_krs_beneficiaries_response.py` |
+| `CompaniesKrsProcurementCounterpartiesResponse` | `compabase/models/companies_krs_procurement_counterparties_response.py` |
 | `GetCompaniesKrsByKrsProcurementCounterpartiesErrorBody` | `compabase/errors/get_companies_krs_by_krs_procurement_counterparties_error.py` |
 | `ErrorResponse` | `compabase/models/error_response.py` |
-
-### client.registers.get_companies_krs_by_krs_procurement_disputes
-
-- **Route**: `GET /companies/krs/{krs}/procurement-disputes`
-- **Auth**: `api_key_auth` OR `bearer_auth`
-- **Signature**: `def get_companies_krs_by_krs_procurement_disputes(krs: str, *, request_options: RequestOptionsOrDict | None = None)`
-  - required, positional: `krs`
-- **Params**: `krs` — path
-- **Returns (parsed)**: `dict[str, Any]`
-- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
-- **Error**: `RawError` — **Case B**
 
 ### client.registers.get_companies_krs_by_krs_public_aid
 
@@ -402,55 +277,16 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_companies_krs_by_krs_public_aid(krs: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `krs`
 - **Params**: `krs` — path
-- **Returns (parsed)**: `CompaniesKrsBeneficiariesResponse`
-- **Returns (raw)**: `ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsPublicAidErrorBody]`
+- **Returns (parsed)**: `CompaniesKrsPublicAidResponse`
+- **Returns (raw)**: `ApiResult[CompaniesKrsPublicAidResponse, GetCompaniesKrsByKrsPublicAidErrorBody]`
 - **Error**: `GetCompaniesKrsByKrsPublicAidErrorBody` — **Case A (typed)**
 - **Error arms**: `ErrorResponse` [400, 401, 404, 429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `CompaniesKrsBeneficiariesResponse` | `compabase/models/companies_krs_beneficiaries_response.py` |
+| `CompaniesKrsPublicAidResponse` | `compabase/models/companies_krs_public_aid_response.py` |
 | `GetCompaniesKrsByKrsPublicAidErrorBody` | `compabase/errors/get_companies_krs_by_krs_public_aid_error.py` |
 | `ErrorResponse` | `compabase/models/error_response.py` |
-
-### client.registers.get_companies_krs_by_krs_public_benefit
-
-- **Route**: `GET /companies/krs/{krs}/public-benefit`
-- **Auth**: `api_key_auth` OR `bearer_auth`
-- **Signature**: `def get_companies_krs_by_krs_public_benefit(krs: str, *, request_options: RequestOptionsOrDict | None = None)`
-  - required, positional: `krs`
-- **Params**: `krs` — path
-- **Returns (parsed)**: `dict[str, Any]`
-- **Returns (raw)**: `ApiResult[dict[str, Any], GetCompaniesKrsByKrsPublicBenefitErrorBody]`
-- **Error**: `GetCompaniesKrsByKrsPublicBenefitErrorBody` — **Case A (typed)**
-- **Error arms**: `ErrorResponse` [400, 401, 404, 429] · `RawError` [anything unmapped]
-
-| Type | Source |
-| --- | --- |
-| `GetCompaniesKrsByKrsPublicBenefitErrorBody` | `compabase/errors/get_companies_krs_by_krs_public_benefit_error.py` |
-| `ErrorResponse` | `compabase/models/error_response.py` |
-
-### client.registers.get_companies_krs_by_krs_public_contracts
-
-- **Route**: `GET /companies/krs/{krs}/public-contracts`
-- **Auth**: `api_key_auth` OR `bearer_auth`
-- **Signature**: `def get_companies_krs_by_krs_public_contracts(krs: str, *, request_options: RequestOptionsOrDict | None = None)`
-  - required, positional: `krs`
-- **Params**: `krs` — path
-- **Returns (parsed)**: `dict[str, Any]`
-- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
-- **Error**: `RawError` — **Case B**
-
-### client.registers.get_companies_krs_by_krs_rail_punctuality
-
-- **Route**: `GET /companies/krs/{krs}/rail-punctuality`
-- **Auth**: `api_key_auth` OR `bearer_auth`
-- **Signature**: `def get_companies_krs_by_krs_rail_punctuality(krs: str, *, request_options: RequestOptionsOrDict | None = None)`
-  - required, positional: `krs`
-- **Params**: `krs` — path
-- **Returns (parsed)**: `dict[str, Any]`
-- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
-- **Error**: `RawError` — **Case B**
 
 ### client.registers.get_companies_krs_by_krs_real_estate
 
@@ -459,14 +295,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_companies_krs_by_krs_real_estate(krs: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `krs`
 - **Params**: `krs` — path
-- **Returns (parsed)**: `CompaniesKrsBeneficiariesResponse`
-- **Returns (raw)**: `ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsRealEstateErrorBody]`
+- **Returns (parsed)**: `CompaniesKrsRealEstateResponse`
+- **Returns (raw)**: `ApiResult[CompaniesKrsRealEstateResponse, GetCompaniesKrsByKrsRealEstateErrorBody]`
 - **Error**: `GetCompaniesKrsByKrsRealEstateErrorBody` — **Case A (typed)**
 - **Error arms**: `ErrorResponse` [400, 401, 404, 429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `CompaniesKrsBeneficiariesResponse` | `compabase/models/companies_krs_beneficiaries_response.py` |
+| `CompaniesKrsRealEstateResponse` | `compabase/models/companies_krs_real_estate_response.py` |
 | `GetCompaniesKrsByKrsRealEstateErrorBody` | `compabase/errors/get_companies_krs_by_krs_real_estate_error.py` |
 | `ErrorResponse` | `compabase/models/error_response.py` |
 
@@ -495,14 +331,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_companies_krs_by_krs_secured_liabilities(krs: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `krs`
 - **Params**: `krs` — path
-- **Returns (parsed)**: `CompaniesKrsBeneficiariesResponse`
-- **Returns (raw)**: `ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsSecuredLiabilitiesErrorBody]`
+- **Returns (parsed)**: `CompaniesKrsSecuredLiabilitiesResponse`
+- **Returns (raw)**: `ApiResult[CompaniesKrsSecuredLiabilitiesResponse, GetCompaniesKrsByKrsSecuredLiabilitiesErrorBody]`
 - **Error**: `GetCompaniesKrsByKrsSecuredLiabilitiesErrorBody` — **Case A (typed)**
 - **Error arms**: `ErrorResponse` [400, 401, 404, 429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `CompaniesKrsBeneficiariesResponse` | `compabase/models/companies_krs_beneficiaries_response.py` |
+| `CompaniesKrsSecuredLiabilitiesResponse` | `compabase/models/companies_krs_secured_liabilities_response.py` |
 | `GetCompaniesKrsByKrsSecuredLiabilitiesErrorBody` | `compabase/errors/get_companies_krs_by_krs_secured_liabilities_error.py` |
 | `ErrorResponse` | `compabase/models/error_response.py` |
 
@@ -513,43 +349,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_companies_krs_by_krs_tenders(krs: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `krs`
 - **Params**: `krs` — path
-- **Returns (parsed)**: `CompaniesKrsBeneficiariesResponse`
-- **Returns (raw)**: `ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsTendersErrorBody]`
+- **Returns (parsed)**: `CompaniesKrsTendersResponse`
+- **Returns (raw)**: `ApiResult[CompaniesKrsTendersResponse, GetCompaniesKrsByKrsTendersErrorBody]`
 - **Error**: `GetCompaniesKrsByKrsTendersErrorBody` — **Case A (typed)**
 - **Error arms**: `ErrorResponse` [400, 401, 404, 429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `CompaniesKrsBeneficiariesResponse` | `compabase/models/companies_krs_beneficiaries_response.py` |
+| `CompaniesKrsTendersResponse` | `compabase/models/companies_krs_tenders_response.py` |
 | `GetCompaniesKrsByKrsTendersErrorBody` | `compabase/errors/get_companies_krs_by_krs_tenders_error.py` |
-| `ErrorResponse` | `compabase/models/error_response.py` |
-
-### client.registers.get_companies_krs_by_krs_trademarks
-
-- **Route**: `GET /companies/krs/{krs}/trademarks`
-- **Auth**: `api_key_auth` OR `bearer_auth`
-- **Signature**: `def get_companies_krs_by_krs_trademarks(krs: str, *, request_options: RequestOptionsOrDict | None = None)`
-  - required, positional: `krs`
-- **Params**: `krs` — path
-- **Returns (parsed)**: `dict[str, Any]`
-- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
-- **Error**: `RawError` — **Case B**
-
-### client.registers.get_companies_krs_by_krs_transport_licenses
-
-- **Route**: `GET /companies/krs/{krs}/transport-licenses`
-- **Auth**: `api_key_auth` OR `bearer_auth`
-- **Signature**: `def get_companies_krs_by_krs_transport_licenses(krs: str, *, request_options: RequestOptionsOrDict | None = None)`
-  - required, positional: `krs`
-- **Params**: `krs` — path
-- **Returns (parsed)**: `dict[str, Any]`
-- **Returns (raw)**: `ApiResult[dict[str, Any], GetCompaniesKrsByKrsTransportLicensesErrorBody]`
-- **Error**: `GetCompaniesKrsByKrsTransportLicensesErrorBody` — **Case A (typed)**
-- **Error arms**: `ErrorResponse` [400, 401, 404, 429] · `RawError` [anything unmapped]
-
-| Type | Source |
-| --- | --- |
-| `GetCompaniesKrsByKrsTransportLicensesErrorBody` | `compabase/errors/get_companies_krs_by_krs_transport_licenses_error.py` |
 | `ErrorResponse` | `compabase/models/error_response.py` |
 
 ### client.registers.get_companies_krs_by_krs_waste_registry
@@ -559,14 +367,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_companies_krs_by_krs_waste_registry(krs: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `krs`
 - **Params**: `krs` — path
-- **Returns (parsed)**: `CompaniesKrsBeneficiariesResponse`
-- **Returns (raw)**: `ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsWasteRegistryErrorBody]`
+- **Returns (parsed)**: `CompaniesKrsWasteRegistryResponse`
+- **Returns (raw)**: `ApiResult[CompaniesKrsWasteRegistryResponse, GetCompaniesKrsByKrsWasteRegistryErrorBody]`
 - **Error**: `GetCompaniesKrsByKrsWasteRegistryErrorBody` — **Case A (typed)**
 - **Error arms**: `ErrorResponse` [400, 401, 404, 429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `CompaniesKrsBeneficiariesResponse` | `compabase/models/companies_krs_beneficiaries_response.py` |
+| `CompaniesKrsWasteRegistryResponse` | `compabase/models/companies_krs_waste_registry_response.py` |
 | `GetCompaniesKrsByKrsWasteRegistryErrorBody` | `compabase/errors/get_companies_krs_by_krs_waste_registry_error.py` |
 | `ErrorResponse` | `compabase/models/error_response.py` |
 

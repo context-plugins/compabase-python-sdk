@@ -12,6 +12,8 @@ class Error(SdkBaseModel):
     """Structured domain error (used by 400/404/429 responses)."""
 
     code: Optional[CodeOrStr] = UNSET
+    """Machine-readable domain error code."""
+
     message: Optional[str] = UNSET
     details: Optional[dict[str, Any]] = UNSET
 

@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .error_data import ErrorData, ErrorDataDict
+from .error import Error, ErrorDict
 
 
 class Data(SdkBaseModel):
@@ -12,9 +12,10 @@ class Data(SdkBaseModel):
     message: Optional[str] = UNSET
     """Human-readable message (used by 401 responses)."""
 
-    error: Optional[ErrorData] = UNSET
+    error: Optional[Error] = UNSET
+    """Structured domain error (used by 400/404/429 responses)."""
 
 
 class DataDict(TypedDict):
     message: NotRequired[str]
-    error: NotRequired[ErrorDataDict]
+    error: NotRequired[ErrorDict]

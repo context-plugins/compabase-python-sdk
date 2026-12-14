@@ -27,7 +27,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /news`
 - **Auth**: `api_key_auth` OR `bearer_auth`
-- **Signature**: `def get_news(*, since: str | None = None, pkd: str | None = None, city: str | None = None, locale: LangGetNewsOrStr | None = None, limit: int | None = None, offset: int | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_news(*, since: str | None = None, pkd: str | None = None, city: str | None = None, locale: LocaleOrStr | None = None, limit: int | None = None, offset: int | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `since` — query · `pkd` — query · `city` — query · `locale` — query · `limit` — query · `offset` — query
 - **Returns (parsed)**: `dict[str, Any]`
 - **Returns (raw)**: `ApiResult[dict[str, Any], GetNewsErrorBody]`
@@ -36,7 +36,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `LangGetNewsOrStr` | `compabase/models/enums/lang_get_news.py` |
+| `LocaleOrStr` | `compabase/models/enums/locale.py` |
 | `GetNewsErrorBody` | `compabase/errors/get_news_error.py` |
 | `ErrorResponse` | `compabase/models/error_response.py` |
 

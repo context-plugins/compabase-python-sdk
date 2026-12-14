@@ -22,7 +22,7 @@ from ..errors.get_companies_krs_by_krs_news_error import (
     get_companies_krs_by_krs_news_error_mapper,
 )
 from ..errors.get_news_error import GetNewsErrorBody, get_news_error_mapper
-from ..models.enums.lang_get_news import LangGetNewsOrStr
+from ..models.enums.locale import LocaleOrStr
 from ..server.server import Server
 
 
@@ -59,7 +59,7 @@ class News:
         since: str | None = None,
         pkd: str | None = None,
         city: str | None = None,
-        locale: LangGetNewsOrStr | None = None,
+        locale: LocaleOrStr | None = None,
         limit: int | None = None,
         offset: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -136,7 +136,7 @@ class AsyncNews:
         since: str | None = None,
         pkd: str | None = None,
         city: str | None = None,
-        locale: LangGetNewsOrStr | None = None,
+        locale: LocaleOrStr | None = None,
         limit: int | None = None,
         offset: int | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
@@ -210,7 +210,7 @@ class NewsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         since: str | None = None,
         pkd: str | None = None,
         city: str | None = None,
-        locale: LangGetNewsOrStr | None = None,
+        locale: LocaleOrStr | None = None,
         limit: int | None = None,
         offset: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -237,7 +237,7 @@ class NewsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
                 param[str | None]("since", since),
                 param[str | None]("pkd", pkd),
                 param[str | None]("city", city),
-                param[LangGetNewsOrStr | None]("locale", locale),
+                param[LocaleOrStr | None]("locale", locale),
                 param[int | None]("limit", limit),
                 param[int | None]("offset", offset),
             ],
@@ -280,7 +280,7 @@ class AsyncNewsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         since: str | None = None,
         pkd: str | None = None,
         city: str | None = None,
-        locale: LangGetNewsOrStr | None = None,
+        locale: LocaleOrStr | None = None,
         limit: int | None = None,
         offset: int | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
@@ -307,7 +307,7 @@ class AsyncNewsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
                 param[str | None]("since", since),
                 param[str | None]("pkd", pkd),
                 param[str | None]("city", city),
-                param[LangGetNewsOrStr | None]("locale", locale),
+                param[LocaleOrStr | None]("locale", locale),
                 param[int | None]("limit", limit),
                 param[int | None]("offset", offset),
             ],

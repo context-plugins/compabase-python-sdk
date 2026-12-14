@@ -9,7 +9,7 @@
 > Source: [Companies](compabase/apis/companies.py)
 
 <details>
-<summary><code>def get_ceidg_nip_by_nip(nip: str, *, locale: LocaleGetCeidgNipByNipOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetCeidgNipByNipErrorBody]</code></summary>
+<summary><code>def get_ceidg_nip_by_nip(nip: str, *, locale: LocaleOrStr | None = Locale.EN, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetCeidgNipByNipErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -47,7 +47,7 @@ Typical payload:
 **Sync**
 
 ```python
-result = client.companies.with_raw_response.get_ceidg_nip_by_nip("7712488697")
+result = client.companies.with_raw_response.get_ceidg_nip_by_nip("7712488697", locale=Locale.EN)
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type dict[str, Any]
@@ -58,7 +58,7 @@ match result:
 **Async**
 
 ```python
-result = await async_client.companies.with_raw_response.get_ceidg_nip_by_nip("7712488697")
+result = await async_client.companies.with_raw_response.get_ceidg_nip_by_nip("7712488697", locale=Locale.EN)
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type dict[str, Any]
@@ -77,7 +77,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>nip</code> | <code>str</code> | NIP normalized to exactly 10 digits. |
-| <code>locale</code> | <code>[LocaleGetCeidgNipByNipOrStr](compabase/models/enums/locale_get_ceidg_nip_by_nip.py) \| None</code> | Language for PKD labels and `companySummary` (one locale key in the response).<br>**Default**: <code>None</code> |
+| <code>locale</code> | <code>[LocaleOrStr](compabase/models/enums/locale.py) \| None</code> | Language for PKD labels and `companySummary` (one locale key in the response).<br>**Default**: <code>Locale.EN</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](compabase/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -110,7 +110,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_companies(*, q: str | None = None, keywords: str | None = None, limit: int | None = 20, offset: int | None = 0, cursor: UUID | None = None, pkd: str | None = None, primary_only: bool | None = True, currency: CurrencyVariantThixfyOrStr | None = None, voivodeship: str | None = None, postal_code: str | None = None, city: str | None = None, revenue_min: float | None = None, revenue_max: float | None = None, revenue_operating_min: float | None = None, revenue_operating_max: float | None = None, profit_operating_min: float | None = None, profit_operating_max: float | None = None, profit_net_min: float | None = None, profit_net_max: float | None = None, income_tax_min: float | None = None, income_tax_max: float | None = None, cost_wages_min: float | None = None, cost_wages_max: float | None = None, cost_amortization_min: float | None = None, cost_amortization_max: float | None = None, total_assets_min: float | None = None, total_assets_max: float | None = None, ebitda_min: float | None = None, ebitda_max: float | None = None, capital_min: float | None = None, capital_max: float | None = None, estimated_value_min: float | None = None, estimated_value_max: float | None = None, registration_year_min: int | None = None, registration_year_max: int | None = None, registration_date_min: Date | None = None, registration_date_max: Date | None = None, last_report_year_min: int | None = None, last_report_year_max: int | None = None, status_active: bool | None = None, legal_form: str | None = None, has_email: bool | None = None, has_website: bool | None = None, sort: SortGetCompaniesOrStr | None = None, dir_: DirGetCompaniesOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesResponse, GetCompaniesErrorBody]</code></summary>
+<summary><code>def get_companies(*, q: str | None = None, keywords: str | None = None, limit: int | None = 20, offset: int | None = 0, cursor: UUID | None = None, pkd: str | None = None, primary_only: bool | None = True, currency: CurrencyOrStr | None = Currency.PLN, voivodeship: str | None = None, postal_code: str | None = None, city: str | None = None, revenue_min: float | None = None, revenue_max: float | None = None, revenue_operating_min: float | None = None, revenue_operating_max: float | None = None, profit_operating_min: float | None = None, profit_operating_max: float | None = None, profit_net_min: float | None = None, profit_net_max: float | None = None, income_tax_min: float | None = None, income_tax_max: float | None = None, cost_wages_min: float | None = None, cost_wages_max: float | None = None, cost_amortization_min: float | None = None, cost_amortization_max: float | None = None, total_assets_min: float | None = None, total_assets_max: float | None = None, ebitda_min: float | None = None, ebitda_max: float | None = None, capital_min: float | None = None, capital_max: float | None = None, estimated_value_min: float | None = None, estimated_value_max: float | None = None, registration_year_min: int | None = None, registration_year_max: int | None = None, registration_date_min: Date | None = None, registration_date_max: Date | None = None, last_report_year_min: int | None = None, last_report_year_max: int | None = None, status_active: bool | None = None, legal_form: str | None = None, has_email: bool | None = None, has_website: bool | None = None, sort: SortOrStr | None = None, dir_: DirOrStr | None = Dir.DESC, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompanyListResponse, GetCompaniesErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -173,10 +173,11 @@ result = client.companies.with_raw_response.get_companies(
     registration_date_min=date(2026, 10, 7),
     registration_date_max=date(2026, 10, 7),
     legal_form="spółka akcyjna",
+    sort=Sort.REGISTRATION_DATE,
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesResponse
+        ...  # TODO: Handle 'payload' of type CompanyListResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesErrorBody
 ```
@@ -194,10 +195,11 @@ result = await async_client.companies.with_raw_response.get_companies(
     registration_date_min=date(2026, 10, 7),
     registration_date_max=date(2026, 10, 7),
     legal_form="spółka akcyjna",
+    sort=Sort.REGISTRATION_DATE,
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesResponse
+        ...  # TODO: Handle 'payload' of type CompanyListResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesErrorBody
 ```
@@ -219,7 +221,7 @@ match result:
 | <code>cursor</code> | <code>UUID \| None</code> | Optional **cursor** for pagination: `entity_id` of the last row from the previous page.<br>Cursor paging is ordered by `entity_id` ascending. Use it for deep paging/export-style traversal. Do not combine with `offset`; if both are sent, request fails with `400 CONFLICTING_PARAMETERS`.<br>When present, the server may return `pagination.total: -1` and include `pagination.cursor` for the next page.<br>**Default**: <code>None</code> |
 | <code>pkd</code> | <code>str \| None</code> | PKD code (Polish business activity classification). **Case-insensitive**; trimmed and uppercased server-side.<br>By default only the **primary** PKD (`primary_only=true`) is matched; set `primary_only=false` to match any code in `all_pkd_codes`.<br>**Default**: <code>None</code> |
 | <code>primary_only</code> | <code>bool \| None</code> | Boolean filter syntax is accepted (`true`/`false`).<br>Semantics: `true` (default) means `pkd` matches `primary_pkd` only. `false` means `pkd` can match any entry in `all_pkd_codes`.<br>**Default**: <code>True</code> |
-| <code>currency</code> | <code>[CurrencyVariantThixfyOrStr](compabase/models/enums/currency_variant_thixfy.py) \| None</code> | Display/filter currency context for financial threshold filters.<br>Allowed values: `PLN`, `USD`, `EUR` (case-insensitive). Default is `PLN`.<br>For `revenue_min` / `revenue_max`, the API applies thresholds against: - `revenue_total` when `currency=PLN` - `revenue_total_usd` when `currency=USD` - `revenue_total_eur` when `currency=EUR`<br>**Default**: <code>None</code> |
+| <code>currency</code> | <code>[CurrencyOrStr](compabase/models/enums/currency.py) \| None</code> | Display/filter currency context for financial threshold filters.<br>Allowed values: `PLN`, `USD`, `EUR` (case-insensitive). Default is `PLN`.<br>For `revenue_min` / `revenue_max`, the API applies thresholds against: - `revenue_total` when `currency=PLN` - `revenue_total_usd` when `currency=USD` - `revenue_total_eur` when `currency=EUR`<br>**Default**: <code>Currency.PLN</code> |
 | <code>voivodeship</code> | <code>str \| None</code> | Voivodeship / region filter. Compared to `company_search.region` **case-insensitively** (lowercased on the server).<br>Use the same spelling as stored in data (e.g. Polish voivodeship names such as `mazowieckie`, `śląskie`). Common values include: `dolnośląskie`, `małopolskie`, `mazowieckie`, `pomorskie`, `śląskie`, `wielkopolskie`.<br>**Default**: <code>None</code> |
 | <code>postal_code</code> | <code>str \| None</code> | Exact postal code match (trimmed). Format depends on source data (e.g. `00-001`).<br>**Default**: <code>None</code> |
 | <code>city</code> | <code>str \| None</code> | City substring filter (case-insensitive **ILIKE** `%city%`).<br>**Default**: <code>None</code> |
@@ -255,8 +257,8 @@ match result:
 | <code>legal_form</code> | <code>str \| None</code> | Legal form substring filter (case-insensitive **ILIKE** `%legal_form%`).<br>Common values/phrases: `spółka z ograniczoną odpowiedzialnością`, `spółka akcyjna`, `prosta spółka akcyjna`, `spółka komandytowa`, `jednoosobowa działalność gospodarcza`.<br>**Default**: <code>None</code> |
 | <code>has_email</code> | <code>bool \| None</code> | Boolean filter syntax is accepted (`true`/`false`).<br>Semantics: `true` applies positive filter (only companies with email). `false` is syntactically valid and treated as no filter.<br>**Default**: <code>None</code> |
 | <code>has_website</code> | <code>bool \| None</code> | Boolean filter syntax is accepted (`true`/`false`).<br>Semantics: `true` applies positive filter (only companies with website). `false` is syntactically valid and treated as no filter.<br>**Default**: <code>None</code> |
-| <code>sort</code> | <code>[SortGetCompaniesOrStr](compabase/models/enums/sort_get_companies.py) \| None</code> | Sort the result set by one column (default: completeness / revenue ranking). Rows without a value in that column are excluded while sorting. Text columns (`name`, `nip`, `regon`, `city`, `region`, `postal_code`) sort alphabetically; `registration_date` with `dir=desc` lists the newest registrations first (future-dated register errors are skipped); `revenue_growth` with `dir=desc` lists the fastest-growing companies (y/y revenue growth in %, latest vs previous financial year from KRS statements; combine with `revenue_min` to skip small companies). Not applied to free-text (`q`) or `keywords` searches, which keep relevance order.<br>**Default**: <code>None</code> |
-| <code>dir_</code> | <code>[DirGetCompaniesOrStr](compabase/models/enums/dir_get_companies.py) \| None</code> | Sort direction for `sort` (`asc` or `desc`, default `desc`).<br>**Default**: <code>None</code> |
+| <code>sort</code> | <code>[SortOrStr](compabase/models/enums/sort.py) \| None</code> | Sort the result set by one column (default: completeness / revenue ranking). Rows without a value in that column are excluded while sorting. Text columns (`name`, `nip`, `regon`, `city`, `region`, `postal_code`) sort alphabetically; `registration_date` with `dir=desc` lists the newest registrations first (future-dated register errors are skipped); `revenue_growth` with `dir=desc` lists the fastest-growing companies (y/y revenue growth in %, latest vs previous financial year from KRS statements; combine with `revenue_min` to skip small companies). Not applied to free-text (`q`) or `keywords` searches, which keep relevance order.<br>**Default**: <code>None</code> |
+| <code>dir_</code> | <code>[DirOrStr](compabase/models/enums/dir.py) \| None</code> | Sort direction for `sort` (`asc` or `desc`, default `desc`).<br>**Default**: <code>Dir.DESC</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](compabase/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -267,9 +269,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesResponse](compabase/models/companies_response.py), [GetCompaniesErrorBody](compabase/errors/get_companies_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompanyListResponse](compabase/models/company_list_response.py), [GetCompaniesErrorBody](compabase/errors/get_companies_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[CompaniesResponse](compabase/models/companies_response.py)</code> -- Paginated search results: **`data`** is an array of companies (one object per row on this page).
+**On `Success`**: `payload` is <code>[CompanyListResponse](compabase/models/company_list_response.py)</code> -- Paginated search results: **`data`** is an array of companies (one object per row on this page).
 Fields per row depend on filters and internal path; optional keys may be omitted or null.
 
 **On `Failure`**: `error` is <code>[GetCompaniesErrorBody](compabase/errors/get_companies_error.py)</code>
@@ -290,7 +292,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_companies_count(*, q: str | None = None, keywords: str | None = None, pkd: str | None = None, primary_only: bool | None = True, currency: CurrencyVariantThixfyOrStr | None = None, voivodeship: str | None = None, postal_code: str | None = None, city: str | None = None, revenue_min: float | None = None, revenue_max: float | None = None, revenue_operating_min: float | None = None, revenue_operating_max: float | None = None, profit_operating_min: float | None = None, profit_operating_max: float | None = None, profit_net_min: float | None = None, profit_net_max: float | None = None, income_tax_min: float | None = None, income_tax_max: float | None = None, cost_wages_min: float | None = None, cost_wages_max: float | None = None, cost_amortization_min: float | None = None, cost_amortization_max: float | None = None, total_assets_min: float | None = None, total_assets_max: float | None = None, ebitda_min: float | None = None, ebitda_max: float | None = None, capital_min: float | None = None, capital_max: float | None = None, estimated_value_min: float | None = None, estimated_value_max: float | None = None, registration_year_min: int | None = None, registration_year_max: int | None = None, registration_date_min: Date | None = None, registration_date_max: Date | None = None, last_report_year_min: int | None = None, last_report_year_max: int | None = None, status_active: bool | None = None, legal_form: str | None = None, has_email: bool | None = None, has_website: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompanyCountResponse, GetCompaniesCountErrorBody]</code></summary>
+<summary><code>def get_companies_count(*, q: str | None = None, keywords: str | None = None, pkd: str | None = None, primary_only: bool | None = True, currency: CurrencyOrStr | None = Currency.PLN, voivodeship: str | None = None, postal_code: str | None = None, city: str | None = None, revenue_min: float | None = None, revenue_max: float | None = None, revenue_operating_min: float | None = None, revenue_operating_max: float | None = None, profit_operating_min: float | None = None, profit_operating_max: float | None = None, profit_net_min: float | None = None, profit_net_max: float | None = None, income_tax_min: float | None = None, income_tax_max: float | None = None, cost_wages_min: float | None = None, cost_wages_max: float | None = None, cost_amortization_min: float | None = None, cost_amortization_max: float | None = None, total_assets_min: float | None = None, total_assets_max: float | None = None, ebitda_min: float | None = None, ebitda_max: float | None = None, capital_min: float | None = None, capital_max: float | None = None, estimated_value_min: float | None = None, estimated_value_max: float | None = None, registration_year_min: int | None = None, registration_year_max: int | None = None, registration_date_min: Date | None = None, registration_date_max: Date | None = None, last_report_year_min: int | None = None, last_report_year_max: int | None = None, status_active: bool | None = None, legal_form: str | None = None, has_email: bool | None = None, has_website: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompanyCountResponse, GetCompaniesCountErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -370,7 +372,7 @@ match result:
 | <code>keywords</code> | <code>str \| None</code> | Keyword filter with **OR** semantics. Pass a comma-separated list, or repeat the parameter.<br>Each keyword must be at least **2** characters after trimming. Empty tokens are ignored. Duplicate tokens may appear and are not guaranteed to be deduplicated server-side. Mixing repeated params and CSV is supported (e.g. `keywords=a,b&keywords=c`).<br>**Default**: <code>None</code> |
 | <code>pkd</code> | <code>str \| None</code> | PKD code (Polish business activity classification). **Case-insensitive**; trimmed and uppercased server-side.<br>By default only the **primary** PKD (`primary_only=true`) is matched; set `primary_only=false` to match any code in `all_pkd_codes`.<br>**Default**: <code>None</code> |
 | <code>primary_only</code> | <code>bool \| None</code> | Boolean filter syntax is accepted (`true`/`false`).<br>Semantics: `true` (default) means `pkd` matches `primary_pkd` only. `false` means `pkd` can match any entry in `all_pkd_codes`.<br>**Default**: <code>True</code> |
-| <code>currency</code> | <code>[CurrencyVariantThixfyOrStr](compabase/models/enums/currency_variant_thixfy.py) \| None</code> | Display/filter currency context for financial threshold filters.<br>Allowed values: `PLN`, `USD`, `EUR` (case-insensitive). Default is `PLN`.<br>For `revenue_min` / `revenue_max`, the API applies thresholds against: - `revenue_total` when `currency=PLN` - `revenue_total_usd` when `currency=USD` - `revenue_total_eur` when `currency=EUR`<br>**Default**: <code>None</code> |
+| <code>currency</code> | <code>[CurrencyOrStr](compabase/models/enums/currency.py) \| None</code> | Display/filter currency context for financial threshold filters.<br>Allowed values: `PLN`, `USD`, `EUR` (case-insensitive). Default is `PLN`.<br>For `revenue_min` / `revenue_max`, the API applies thresholds against: - `revenue_total` when `currency=PLN` - `revenue_total_usd` when `currency=USD` - `revenue_total_eur` when `currency=EUR`<br>**Default**: <code>Currency.PLN</code> |
 | <code>voivodeship</code> | <code>str \| None</code> | Voivodeship / region filter. Compared to `company_search.region` **case-insensitively** (lowercased on the server).<br>Use the same spelling as stored in data (e.g. Polish voivodeship names such as `mazowieckie`, `śląskie`). Common values include: `dolnośląskie`, `małopolskie`, `mazowieckie`, `pomorskie`, `śląskie`, `wielkopolskie`.<br>**Default**: <code>None</code> |
 | <code>postal_code</code> | <code>str \| None</code> | Exact postal code match (trimmed). Format depends on source data (e.g. `00-001`).<br>**Default**: <code>None</code> |
 | <code>city</code> | <code>str \| None</code> | City substring filter (case-insensitive **ILIKE** `%city%`).<br>**Default**: <code>None</code> |
@@ -438,7 +440,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_companies_export(*, q: str | None = None, keywords: str | None = None, limit: int | None = 100, offset: int | None = 0, cursor: UUID | None = None, pkd: str | None = None, primary_only: bool | None = True, has_email: bool | None = None, has_website: bool | None = None, status_active: bool | None = None, revenue_min: float | None = None, revenue_max: float | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesExportResponse, GetCompaniesExportErrorBody]</code></summary>
+<summary><code>def get_companies_export(*, q: str | None = None, keywords: str | None = None, limit: int | None = 100, offset: int | None = 0, cursor: UUID | None = None, pkd: str | None = None, primary_only: bool | None = True, has_email: bool | None = None, has_website: bool | None = None, status_active: bool | None = None, revenue_min: float | None = None, revenue_max: float | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompanyListResponse, GetCompaniesExportErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -467,7 +469,7 @@ Each page consumes **1** monthly quota request.
 result = client.companies.with_raw_response.get_companies_export(q="orlen", keywords="logistics,energy", pkd="62.01")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesExportResponse
+        ...  # TODO: Handle 'payload' of type CompanyListResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesExportErrorBody
 ```
@@ -480,7 +482,7 @@ result = await async_client.companies.with_raw_response.get_companies_export(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesExportResponse
+        ...  # TODO: Handle 'payload' of type CompanyListResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesExportErrorBody
 ```
@@ -517,9 +519,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesExportResponse](compabase/models/companies_export_response.py), [GetCompaniesExportErrorBody](compabase/errors/get_companies_export_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompanyListResponse](compabase/models/company_list_response.py), [GetCompaniesExportErrorBody](compabase/errors/get_companies_export_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[CompaniesExportResponse](compabase/models/companies_export_response.py)</code> -- One page of companies (same shape as `GET /companies`).
+**On `Success`**: `payload` is <code>[CompanyListResponse](compabase/models/company_list_response.py)</code> -- One page of companies (same shape as `GET /companies`).
 
 **On `Failure`**: `error` is <code>[GetCompaniesExportErrorBody](compabase/errors/get_companies_export_error.py)</code>
 
@@ -539,7 +541,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_companies_krs_by_krs(krs: str, *, lang: LangGetCompaniesKrsByKrsOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetCompaniesKrsByKrsErrorBody]</code></summary>
+<summary><code>def get_companies_krs_by_krs(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetCompaniesKrsByKrsErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -555,14 +557,13 @@ Digits only; leading zeros are optional (normalized to 10 digits server-side).
 Integrations that only have a KRS number can call this directly.
 One request typically covers enrichment for a company. The payload includes:
 - `company` (identifiers, address, PKD, logo, capital),
-- `companyNiche` (detailed industry in words, an AI classification of what the company actually does, in the `lang` language: pl, en or de) and `companyNaics` (its 6-digit NAICS code),
 - `details.contacts` (email, phone, website, deliverability flags; email/phone revealed for API keys),
 - `details.vat` (VAT whitelist status + bank accounts when known),
 - `details.filings` / attributes / operational status,
 - `roles` and `ownership`,
 - `financials.byYear` (metrics + `esf_statement_lines` when present; XML files are on the documents endpoint),
 - `krz` (restructuring/insolvency proceedings summary),
-- `sanctions` (sanctions and PEP screening of the company and its people; `{ "entries": [] }` when screened with no matches; dedicated read is `/companies/krs/{krs}/sanctions`),
+- `sanctions` (MSWiA sanctions listing with measures and grounds; omitted when the company is not listed; dedicated read is `/companies/krs/{krs}/sanctions`),
 - `sudop` (public aid / de minimis when checked),
 - `bzp` (public procurement summary when present),
 - `ure` (URE energy concessions when checked),
@@ -614,7 +615,6 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>krs</code> | <code>str</code> | KRS input is normalized by stripping non-digits and left-padding to 10 digits. After normalization, KRS must contain exactly 10 digits; otherwise request fails with `400 INVALID_KRS`. |
-| <code>lang</code> | <code>[LangGetCompaniesKrsByKrsOrStr](compabase/models/enums/lang_get_companies_krs_by_krs.py) \| None</code> | Language of `company_summary`, `companyNiche` and of translated labels (default pl for `company_summary`, en for `companyNiche` and labels). When the description is missing in that language, `company_summary` falls back to en, pl, de.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](compabase/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -1087,7 +1087,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_companies_krs_by_krs_financial_statements(krs: str, *, lang: LangGetCompaniesKrsByKrsFinancialStatementsOrStr | None = None, currency: CurrencyGetCompaniesKrsByKrsFinancialStatementsOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetCompaniesKrsByKrsFinancialStatementsErrorBody]</code></summary>
+<summary><code>def get_companies_krs_by_krs_financial_statements(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetCompaniesKrsByKrsFinancialStatementsErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1101,11 +1101,6 @@ Returns financial metrics only (without company profile or document files),
 grouped by statement year. Values include PLN/USD/EUR columns from
 `entity_financial_metrics` and structured `esf_statement_lines` when extracted.
 XML files are on the documents endpoint.
-
-Every row has `insights` — the financial signals shown on the Compabase profile for that
-year and scope (standalone or consolidated) — and `metric_summaries` — the sentences next to
-each statement line on the profile (`revenue_total`, `ebitda`, `equity`, `cash_and_equivalents`, …:
-value, y/y change and structure). Plain text in `lang`, amounts in `currency`; empty when none.
 
 </dd>
 </dl>
@@ -1148,8 +1143,6 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>krs</code> | <code>str</code> | KRS input is normalized by stripping non-digits and left-padding to 10 digits. After normalization, KRS must contain exactly 10 digits; otherwise request fails with `400 INVALID_KRS`. |
-| <code>lang</code> | <code>[LangGetCompaniesKrsByKrsFinancialStatementsOrStr](compabase/models/enums/lang_get_companies_krs_by_krs_financial_statements.py) \| None</code> | Language of `insights` and `metric_summaries`.<br>**Default**: <code>None</code> |
-| <code>currency</code> | <code>[CurrencyGetCompaniesKrsByKrsFinancialStatementsOrStr](compabase/models/enums/currency_get_companies_krs_by_krs_financial_statements.py) \| None</code> | Currency of amounts inside `insights` and `metric_summaries` (statement figures keep their PLN/USD/EUR columns).<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](compabase/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -1447,7 +1440,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_news(*, since: str | None = None, pkd: str | None = None, city: str | None = None, locale: LangGetNewsOrStr | None = None, limit: int | None = None, offset: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetNewsErrorBody]</code></summary>
+<summary><code>def get_news(*, since: str | None = None, pkd: str | None = None, city: str | None = None, locale: LocaleOrStr | None = None, limit: int | None = None, offset: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetNewsErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1502,7 +1495,7 @@ match result:
 | <code>since</code> | <code>str \| None</code> | Only news published on or after this date (YYYY-MM-DD).<br>**Default**: <code>None</code> |
 | <code>pkd</code> | <code>str \| None</code> | 2–5 digit prefix of the company main PKD code (e.g. `62` for IT).<br>**Default**: <code>None</code> |
 | <code>city</code> | <code>str \| None</code> | Company seat city.<br>**Default**: <code>None</code> |
-| <code>locale</code> | <code>[LangGetNewsOrStr](compabase/models/enums/lang_get_news.py) \| None</code> | Language of the returned titles.<br>**Default**: <code>None</code> |
+| <code>locale</code> | <code>[LocaleOrStr](compabase/models/enums/locale.py) \| None</code> | Language of the returned titles.<br>**Default**: <code>None</code> |
 | <code>limit</code> | <code>int \| None</code> | Page size, 1–100 (default 50).<br>**Default**: <code>None</code> |
 | <code>offset</code> | <code>int \| None</code> | Zero-based offset (max 5000).<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](compabase/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
@@ -1737,183 +1730,6 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Registers](compabase/apis/registers.py)
 
 <details>
-<summary><code>def get_ceidg_nip_by_nip_facilities(nip: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetCeidgNipByNipFacilitiesErrorBody]</code></summary>
-
-<dl>
-<dd>
-
-### Description
-
-<dl>
-<dd>
-
-Pharmacies and pharmacy points from the Pharmacy Register (Centrum e-Zdrowia) and schools, kindergartens and other educational institutions
-from RSPO run by the company: counts, number of students, number of towns and the list of facilities with address and status.
-Same data as MCP `get_company_facilities`. One request = one API call from the monthly quota.
-
-</dd>
-</dl>
-
-### Usage
-
-<dl>
-<dd>
-
-**Sync**
-
-```python
-result = client.registers.with_raw_response.get_ceidg_nip_by_nip_facilities("6782977320")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type GetCeidgNipByNipFacilitiesErrorBody
-```
-
-**Async**
-
-```python
-result = await async_client.registers.with_raw_response.get_ceidg_nip_by_nip_facilities("6782977320")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type GetCeidgNipByNipFacilitiesErrorBody
-```
-
-</dd>
-</dl>
-
-### Parameters
-
-<dl>
-<dd>
-
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>nip</code> | <code>str</code> | 10-digit NIP of a sole proprietorship (CEIDG). |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](compabase/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
-
-</dd>
-</dl>
-
-### Response
-
-<dl>
-<dd>
-
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;dict&#91;str, Any&#93;, [GetCeidgNipByNipFacilitiesErrorBody](compabase/errors/get_ceidg_nip_by_nip_facilities_error.py)&#93;</code>
-
-**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Facilities (null when the company runs none).
-
-**On `Failure`**: `error` is <code>[GetCeidgNipByNipFacilitiesErrorBody](compabase/errors/get_ceidg_nip_by_nip_facilities_error.py)</code>
-
-Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
-
-| Status | `error` is |
-| --- | --- |
-| 400, 401, 404, 429 | <code>[ErrorResponse](compabase/models/error_response.py)</code> |
-| anything unmapped | <code>[RawError](compabase/core/results.py)</code> |
-
-</dd>
-</dl>
-
-</dd>
-</dl>
-
-</details>
-
-<details>
-<summary><code>def get_ceidg_nip_by_nip_market_environment(nip: str, *, lang: LangVariantImzanoOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetCeidgNipByNipMarketEnvironmentErrorBody]</code></summary>
-
-<dl>
-<dd>
-
-### Description
-
-<dl>
-<dd>
-
-Same as `/companies/krs/{krs}/market-environment` for sole proprietors (CEIDG) with a public profile, matched by
-the main PKD class (PKD 2007 or PKD 2025). Indicators include the latest-month GUS retail price of what the industry
-sells (e.g. a men's haircut for hairdressers, a 5 km taxi ride for taxi drivers, bread for bakeries).
-Same data as MCP `get_company_market_environment` called with `nip`. One request = one API call from the monthly quota.
-
-</dd>
-</dl>
-
-### Usage
-
-<dl>
-<dd>
-
-**Sync**
-
-```python
-result = client.registers.with_raw_response.get_ceidg_nip_by_nip_market_environment("8982272855")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type GetCeidgNipByNipMarketEnvironmentErrorBody
-```
-
-**Async**
-
-```python
-result = await async_client.registers.with_raw_response.get_ceidg_nip_by_nip_market_environment("8982272855")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type GetCeidgNipByNipMarketEnvironmentErrorBody
-```
-
-</dd>
-</dl>
-
-### Parameters
-
-<dl>
-<dd>
-
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>nip</code> | <code>str</code> | 10-digit NIP (non-digits are stripped). |
-| <code>lang</code> | <code>[LangVariantImzanoOrStr](compabase/models/enums/lang_variant_imzano.py) \| None</code> | Language of summary, headlines and observations.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](compabase/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
-
-</dd>
-</dl>
-
-### Response
-
-<dl>
-<dd>
-
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;dict&#91;str, Any&#93;, [GetCeidgNipByNipMarketEnvironmentErrorBody](compabase/errors/get_ceidg_nip_by_nip_market_environment_error.py)&#93;</code>
-
-**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Market environment.
-
-**On `Failure`**: `error` is <code>[GetCeidgNipByNipMarketEnvironmentErrorBody](compabase/errors/get_ceidg_nip_by_nip_market_environment_error.py)</code>
-
-Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
-
-| Status | `error` is |
-| --- | --- |
-| 401 | <code>[ErrorResponse](compabase/models/error_response.py)</code> |
-| 404 | <code>[RawError](compabase/core/results.py)</code> |
-| anything unmapped | <code>[RawError](compabase/core/results.py)</code> |
-
-</dd>
-</dl>
-
-</dd>
-</dl>
-
-</details>
-
-<details>
 <summary><code>def get_ceidg_nip_by_nip_nfz_queues(nip: str, *, service: str | None = None, town: str | None = None, limit: int | None = 50, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetCeidgNipByNipNfzQueuesErrorBody]</code></summary>
 
 <dl>
@@ -2091,92 +1907,6 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_ceidg_nip_by_nip_transport_licenses(nip: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetCeidgNipByNipTransportLicensesErrorBody]</code></summary>
-
-<dl>
-<dd>
-
-### Description
-
-<dl>
-<dd>
-
-Same as `/companies/krs/{krs}/transport-licenses` for sole proprietors with a public profile (and any company) by NIP.
-Same data as MCP `get_company_transport_licenses`. One request = one API call from the monthly quota.
-
-</dd>
-</dl>
-
-### Usage
-
-<dl>
-<dd>
-
-**Sync**
-
-```python
-result = client.registers.with_raw_response.get_ceidg_nip_by_nip_transport_licenses("7810020506")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type GetCeidgNipByNipTransportLicensesErrorBody
-```
-
-**Async**
-
-```python
-result = await async_client.registers.with_raw_response.get_ceidg_nip_by_nip_transport_licenses("7810020506")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type GetCeidgNipByNipTransportLicensesErrorBody
-```
-
-</dd>
-</dl>
-
-### Parameters
-
-<dl>
-<dd>
-
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>nip</code> | <code>str</code> | 10-digit NIP (non-digits are stripped). |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](compabase/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
-
-</dd>
-</dl>
-
-### Response
-
-<dl>
-<dd>
-
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;dict&#91;str, Any&#93;, [GetCeidgNipByNipTransportLicensesErrorBody](compabase/errors/get_ceidg_nip_by_nip_transport_licenses_error.py)&#93;</code>
-
-**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- KREPTD licences and permits; 404 when the NIP is not in KREPTD.
-
-**On `Failure`**: `error` is <code>[GetCeidgNipByNipTransportLicensesErrorBody](compabase/errors/get_ceidg_nip_by_nip_transport_licenses_error.py)</code>
-
-Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
-
-| Status | `error` is |
-| --- | --- |
-| 400, 401, 404, 429 | <code>[ErrorResponse](compabase/models/error_response.py)</code> |
-| anything unmapped | <code>[RawError](compabase/core/results.py)</code> |
-
-</dd>
-</dl>
-
-</dd>
-</dl>
-
-</details>
-
-<details>
 <summary><code>def get_ceidg_nip_by_nip_website_facts(nip: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetCeidgNipByNipWebsiteFactsErrorBody]</code></summary>
 
 <dl>
@@ -2253,87 +1983,6 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | --- | --- |
 | 401, 404, 429 | <code>[ErrorResponse](compabase/models/error_response.py)</code> |
 | anything unmapped | <code>[RawError](compabase/core/results.py)</code> |
-
-</dd>
-</dl>
-
-</dd>
-</dl>
-
-</details>
-
-<details>
-<summary><code>def get_companies_krs_by_krs_articles(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
-
-<dl>
-<dd>
-
-### Description
-
-<dl>
-<dd>
-
-Full text of the company's latest articles of association or statute (umowa spółki / statut) from the KRS register
-files (RAR, Repozytorium Akt Rejestrowych), with document metadata. `doc` and `text` are null when the document
-is not available.
-Same data as MCP `get_company_articles`. One request = one API call from the monthly quota.
-
-</dd>
-</dl>
-
-### Usage
-
-<dl>
-<dd>
-
-**Sync**
-
-```python
-result = client.registers.with_raw_response.get_companies_krs_by_krs_articles("0001052309")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type RawError
-```
-
-**Async**
-
-```python
-result = await async_client.registers.with_raw_response.get_companies_krs_by_krs_articles("0001052309")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type RawError
-```
-
-</dd>
-</dl>
-
-### Parameters
-
-<dl>
-<dd>
-
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>krs</code> | <code>str</code> | KRS input is normalized by stripping non-digits and left-padding to 10 digits. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](compabase/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
-
-</dd>
-</dl>
-
-### Response
-
-<dl>
-<dd>
-
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](compabase/core/results.py)&#93;</code>
-
-**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Latest articles of association / statute.
-
-**On `Failure`**: `error` is <code>[RawError](compabase/core/results.py)</code>
 
 </dd>
 </dl>
@@ -2431,95 +2080,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_companies_krs_by_krs_corporate_tax(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetCompaniesKrsByKrsCorporateTaxErrorBody]</code></summary>
-
-<dl>
-<dd>
-
-### Description
-
-<dl>
-<dd>
-
-Individual CIT data published by the Ministry of Finance for the largest taxpayers (revenue above EUR 50 million) and tax capital groups:
-revenue, costs, income, loss, tax base and tax due per year (PLN with EUR/USD), effective rate and national rank by tax due.
-Revenue, costs and income are tax-return categories, not accounting figures, so they differ from the financial statement.
-Same data as MCP `get_company_corporate_tax`. One request = one API call from the monthly quota.
-
-</dd>
-</dl>
-
-### Usage
-
-<dl>
-<dd>
-
-**Sync**
-
-```python
-result = client.registers.with_raw_response.get_companies_krs_by_krs_corporate_tax("0000028860")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsCorporateTaxErrorBody
-```
-
-**Async**
-
-```python
-result = await async_client.registers.with_raw_response.get_companies_krs_by_krs_corporate_tax("0000028860")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsCorporateTaxErrorBody
-```
-
-</dd>
-</dl>
-
-### Parameters
-
-<dl>
-<dd>
-
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>krs</code> | <code>str</code> | KRS input is normalized by stripping non-digits and left-padding to 10 digits. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](compabase/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
-
-</dd>
-</dl>
-
-### Response
-
-<dl>
-<dd>
-
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;dict&#91;str, Any&#93;, [GetCompaniesKrsByKrsCorporateTaxErrorBody](compabase/errors/get_companies_krs_by_krs_corporate_tax_error.py)&#93;</code>
-
-**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- CIT data (null when the company is not in the published lists).
-
-**On `Failure`**: `error` is <code>[GetCompaniesKrsByKrsCorporateTaxErrorBody](compabase/errors/get_companies_krs_by_krs_corporate_tax_error.py)</code>
-
-Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
-
-| Status | `error` is |
-| --- | --- |
-| 400, 401, 404, 429 | <code>[ErrorResponse](compabase/models/error_response.py)</code> |
-| anything unmapped | <code>[RawError](compabase/core/results.py)</code> |
-
-</dd>
-</dl>
-
-</dd>
-</dl>
-
-</details>
-
-<details>
-<summary><code>def get_companies_krs_by_krs_court_gazette(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsCourtGazetteErrorBody]</code></summary>
+<summary><code>def get_companies_krs_by_krs_court_gazette(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsCourtGazetteResponse, GetCompaniesKrsByKrsCourtGazetteErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -2547,7 +2108,7 @@ Same data as MCP `get_company_court_gazette`. One request = one API call from th
 result = client.registers.with_raw_response.get_companies_krs_by_krs_court_gazette("0000269394")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsCourtGazetteResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsCourtGazetteErrorBody
 ```
@@ -2558,7 +2119,7 @@ match result:
 result = await async_client.registers.with_raw_response.get_companies_krs_by_krs_court_gazette("0000269394")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsCourtGazetteResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsCourtGazetteErrorBody
 ```
@@ -2584,9 +2145,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py), [GetCompaniesKrsByKrsCourtGazetteErrorBody](compabase/errors/get_companies_krs_by_krs_court_gazette_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsCourtGazetteResponse](compabase/models/companies_krs_court_gazette_response.py), [GetCompaniesKrsByKrsCourtGazetteErrorBody](compabase/errors/get_companies_krs_by_krs_court_gazette_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py)</code> -- MSiG notices, newest first.
+**On `Success`**: `payload` is <code>[CompaniesKrsCourtGazetteResponse](compabase/models/companies_krs_court_gazette_response.py)</code> -- MSiG notices, newest first.
 
 **On `Failure`**: `error` is <code>[GetCompaniesKrsByKrsCourtGazetteErrorBody](compabase/errors/get_companies_krs_by_krs_court_gazette_error.py)</code>
 
@@ -2606,7 +2167,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_companies_krs_by_krs_energy_licenses(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsEnergyLicensesErrorBody]</code></summary>
+<summary><code>def get_companies_krs_by_krs_energy_licenses(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsEnergyLicensesResponse, GetCompaniesKrsByKrsEnergyLicensesErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -2634,7 +2195,7 @@ Same data as MCP `get_company_energy_licenses`. One request = one API call from 
 result = client.registers.with_raw_response.get_companies_krs_by_krs_energy_licenses("0000028860")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsEnergyLicensesResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsEnergyLicensesErrorBody
 ```
@@ -2645,7 +2206,7 @@ match result:
 result = await async_client.registers.with_raw_response.get_companies_krs_by_krs_energy_licenses("0000028860")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsEnergyLicensesResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsEnergyLicensesErrorBody
 ```
@@ -2671,9 +2232,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py), [GetCompaniesKrsByKrsEnergyLicensesErrorBody](compabase/errors/get_companies_krs_by_krs_energy_licenses_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsEnergyLicensesResponse](compabase/models/companies_krs_energy_licenses_response.py), [GetCompaniesKrsByKrsEnergyLicensesErrorBody](compabase/errors/get_companies_krs_by_krs_energy_licenses_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py)</code> -- URE concessions (null when the company holds none).
+**On `Success`**: `payload` is <code>[CompaniesKrsEnergyLicensesResponse](compabase/models/companies_krs_energy_licenses_response.py)</code> -- URE concessions (null when the company holds none).
 
 **On `Failure`**: `error` is <code>[GetCompaniesKrsByKrsEnergyLicensesErrorBody](compabase/errors/get_companies_krs_by_krs_energy_licenses_error.py)</code>
 
@@ -2693,7 +2254,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_companies_krs_by_krs_eu_funds(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsEuFundsErrorBody]</code></summary>
+<summary><code>def get_companies_krs_by_krs_eu_funds(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsEuFundsResponse, GetCompaniesKrsByKrsEuFundsErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -2721,7 +2282,7 @@ Same data as MCP `get_company_eu_funds`. One request = one API call from the mon
 result = client.registers.with_raw_response.get_companies_krs_by_krs_eu_funds("0000028860")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsEuFundsResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsEuFundsErrorBody
 ```
@@ -2732,7 +2293,7 @@ match result:
 result = await async_client.registers.with_raw_response.get_companies_krs_by_krs_eu_funds("0000028860")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsEuFundsResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsEuFundsErrorBody
 ```
@@ -2758,9 +2319,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py), [GetCompaniesKrsByKrsEuFundsErrorBody](compabase/errors/get_companies_krs_by_krs_eu_funds_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsEuFundsResponse](compabase/models/companies_krs_eu_funds_response.py), [GetCompaniesKrsByKrsEuFundsErrorBody](compabase/errors/get_companies_krs_by_krs_eu_funds_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py)</code> -- European Funds projects of the company.
+**On `Success`**: `payload` is <code>[CompaniesKrsEuFundsResponse](compabase/models/companies_krs_eu_funds_response.py)</code> -- European Funds projects of the company.
 
 **On `Failure`**: `error` is <code>[GetCompaniesKrsByKrsEuFundsErrorBody](compabase/errors/get_companies_krs_by_krs_eu_funds_error.py)</code>
 
@@ -2780,7 +2341,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_companies_krs_by_krs_eu_grants(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsEuGrantsErrorBody]</code></summary>
+<summary><code>def get_companies_krs_by_krs_eu_grants(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsEuGrantsResponse, GetCompaniesKrsByKrsEuGrantsErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -2808,7 +2369,7 @@ Same data as MCP `get_company_procurement`. One request = one API call from the 
 result = client.registers.with_raw_response.get_companies_krs_by_krs_eu_grants("0000008820")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsEuGrantsResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsEuGrantsErrorBody
 ```
@@ -2819,7 +2380,7 @@ match result:
 result = await async_client.registers.with_raw_response.get_companies_krs_by_krs_eu_grants("0000008820")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsEuGrantsResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsEuGrantsErrorBody
 ```
@@ -2845,9 +2406,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py), [GetCompaniesKrsByKrsEuGrantsErrorBody](compabase/errors/get_companies_krs_by_krs_eu_grants_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsEuGrantsResponse](compabase/models/companies_krs_eu_grants_response.py), [GetCompaniesKrsByKrsEuGrantsErrorBody](compabase/errors/get_companies_krs_by_krs_eu_grants_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py)</code> -- FTS awards of the company.
+**On `Success`**: `payload` is <code>[CompaniesKrsEuGrantsResponse](compabase/models/companies_krs_eu_grants_response.py)</code> -- FTS awards of the company.
 
 **On `Failure`**: `error` is <code>[GetCompaniesKrsByKrsEuGrantsErrorBody](compabase/errors/get_companies_krs_by_krs_eu_grants_error.py)</code>
 
@@ -2867,94 +2428,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_companies_krs_by_krs_facilities(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetCompaniesKrsByKrsFacilitiesErrorBody]</code></summary>
-
-<dl>
-<dd>
-
-### Description
-
-<dl>
-<dd>
-
-Pharmacies and pharmacy points from the Pharmacy Register (Centrum e-Zdrowia) and schools, kindergartens and other educational institutions
-from RSPO run by the company: counts, number of students, number of towns and the list of facilities with address and status.
-Same data as MCP `get_company_facilities`. One request = one API call from the monthly quota.
-
-</dd>
-</dl>
-
-### Usage
-
-<dl>
-<dd>
-
-**Sync**
-
-```python
-result = client.registers.with_raw_response.get_companies_krs_by_krs_facilities("0000256037")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsFacilitiesErrorBody
-```
-
-**Async**
-
-```python
-result = await async_client.registers.with_raw_response.get_companies_krs_by_krs_facilities("0000256037")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsFacilitiesErrorBody
-```
-
-</dd>
-</dl>
-
-### Parameters
-
-<dl>
-<dd>
-
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>krs</code> | <code>str</code> | KRS input is normalized by stripping non-digits and left-padding to 10 digits. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](compabase/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
-
-</dd>
-</dl>
-
-### Response
-
-<dl>
-<dd>
-
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;dict&#91;str, Any&#93;, [GetCompaniesKrsByKrsFacilitiesErrorBody](compabase/errors/get_companies_krs_by_krs_facilities_error.py)&#93;</code>
-
-**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Facilities (null when the company runs none).
-
-**On `Failure`**: `error` is <code>[GetCompaniesKrsByKrsFacilitiesErrorBody](compabase/errors/get_companies_krs_by_krs_facilities_error.py)</code>
-
-Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
-
-| Status | `error` is |
-| --- | --- |
-| 400, 401, 404, 429 | <code>[ErrorResponse](compabase/models/error_response.py)</code> |
-| anything unmapped | <code>[RawError](compabase/core/results.py)</code> |
-
-</dd>
-</dl>
-
-</dd>
-</dl>
-
-</details>
-
-<details>
-<summary><code>def get_companies_krs_by_krs_filing_timeliness(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsFilingTimelinessErrorBody]</code></summary>
+<summary><code>def get_companies_krs_by_krs_filing_timeliness(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsFilingTimelinessResponse, GetCompaniesKrsByKrsFilingTimelinessErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -2984,7 +2458,7 @@ Same data as MCP `get_company_filing_timeliness`. One request = one API call fro
 result = client.registers.with_raw_response.get_companies_krs_by_krs_filing_timeliness("0000057567")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsFilingTimelinessResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsFilingTimelinessErrorBody
 ```
@@ -2995,7 +2469,7 @@ match result:
 result = await async_client.registers.with_raw_response.get_companies_krs_by_krs_filing_timeliness("0000057567")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsFilingTimelinessResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsFilingTimelinessErrorBody
 ```
@@ -3021,9 +2495,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py), [GetCompaniesKrsByKrsFilingTimelinessErrorBody](compabase/errors/get_companies_krs_by_krs_filing_timeliness_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsFilingTimelinessResponse](compabase/models/companies_krs_filing_timeliness_response.py), [GetCompaniesKrsByKrsFilingTimelinessErrorBody](compabase/errors/get_companies_krs_by_krs_filing_timeliness_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py)</code> -- Filing timeliness (null when the company has never filed a financial statement).
+**On `Success`**: `payload` is <code>[CompaniesKrsFilingTimelinessResponse](compabase/models/companies_krs_filing_timeliness_response.py)</code> -- Filing timeliness (null when the company has never filed a financial statement).
 
 **On `Failure`**: `error` is <code>[GetCompaniesKrsByKrsFilingTimelinessErrorBody](compabase/errors/get_companies_krs_by_krs_filing_timeliness_error.py)</code>
 
@@ -3043,7 +2517,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_companies_krs_by_krs_financial_licenses(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsFinancialLicensesErrorBody]</code></summary>
+<summary><code>def get_companies_krs_by_krs_financial_licenses(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsFinancialLicensesResponse, GetCompaniesKrsByKrsFinancialLicensesErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -3072,7 +2546,7 @@ Same data as MCP `get_company_financial_supervision`. One request = one API call
 result = client.registers.with_raw_response.get_companies_krs_by_krs_financial_licenses("0000028860")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsFinancialLicensesResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsFinancialLicensesErrorBody
 ```
@@ -3083,7 +2557,7 @@ match result:
 result = await async_client.registers.with_raw_response.get_companies_krs_by_krs_financial_licenses("0000028860")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsFinancialLicensesResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsFinancialLicensesErrorBody
 ```
@@ -3109,9 +2583,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py), [GetCompaniesKrsByKrsFinancialLicensesErrorBody](compabase/errors/get_companies_krs_by_krs_financial_licenses_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsFinancialLicensesResponse](compabase/models/companies_krs_financial_licenses_response.py), [GetCompaniesKrsByKrsFinancialLicensesErrorBody](compabase/errors/get_companies_krs_by_krs_financial_licenses_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py)</code> -- KNF entries (null when the company has none).
+**On `Success`**: `payload` is <code>[CompaniesKrsFinancialLicensesResponse](compabase/models/companies_krs_financial_licenses_response.py)</code> -- KNF entries (null when the company has none).
 
 **On `Failure`**: `error` is <code>[GetCompaniesKrsByKrsFinancialLicensesErrorBody](compabase/errors/get_companies_krs_by_krs_financial_licenses_error.py)</code>
 
@@ -3227,7 +2701,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_companies_krs_by_krs_insolvency(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsInsolvencyErrorBody]</code></summary>
+<summary><code>def get_companies_krs_by_krs_insolvency(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsInsolvencyResponse, GetCompaniesKrsByKrsInsolvencyErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -3255,7 +2729,7 @@ Same data as MCP `get_company_debt_registry`. One request = one API call from th
 result = client.registers.with_raw_response.get_companies_krs_by_krs_insolvency("0000026438")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsInsolvencyResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsInsolvencyErrorBody
 ```
@@ -3266,7 +2740,7 @@ match result:
 result = await async_client.registers.with_raw_response.get_companies_krs_by_krs_insolvency("0000026438")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsInsolvencyResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsInsolvencyErrorBody
 ```
@@ -3292,9 +2766,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py), [GetCompaniesKrsByKrsInsolvencyErrorBody](compabase/errors/get_companies_krs_by_krs_insolvency_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsInsolvencyResponse](compabase/models/companies_krs_insolvency_response.py), [GetCompaniesKrsByKrsInsolvencyErrorBody](compabase/errors/get_companies_krs_by_krs_insolvency_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py)</code> -- KRZ proceedings of the company.
+**On `Success`**: `payload` is <code>[CompaniesKrsInsolvencyResponse](compabase/models/companies_krs_insolvency_response.py)</code> -- KRZ proceedings of the company.
 
 **On `Failure`**: `error` is <code>[GetCompaniesKrsByKrsInsolvencyErrorBody](compabase/errors/get_companies_krs_by_krs_insolvency_error.py)</code>
 
@@ -3303,99 +2777,6 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 404, 429 | <code>[ErrorResponse](compabase/models/error_response.py)</code> |
-| anything unmapped | <code>[RawError](compabase/core/results.py)</code> |
-
-</dd>
-</dl>
-
-</dd>
-</dl>
-
-</details>
-
-<details>
-<summary><code>def get_companies_krs_by_krs_market_environment(krs: str, *, lang: LangVariantImzanoOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetCompaniesKrsByKrsMarketEnvironmentErrorBody]</code></summary>
-
-<dl>
-<dd>
-
-### Description
-
-<dl>
-<dd>
-
-Market environment of the company's industry, matched by its NAICS classification (else PKD 2007 class) and offer (CPV):
-a one-sentence `summary` with `tone` (favourable, unfavourable, mixed, stable) and up to 4 strongest, non-overlapping
-`indicators`. Each indicator has a `headline`, a concrete `observation` with figures, `impact` on the company
-(positive, negative, neutral), `source`, `unit` and the time `series`. Indicators: revenue growth and median net margin
-of comparable companies computed from KRS financial statements (yearly), demand (sales or services volume, output),
-prices and bankruptcies from Monitly (Eurostat, GUS; monthly or quarterly), retail prices of what the company offers.
-Texts in `lang` (pl, en, de; default pl). `market_environment` is null when no statistics match the company's industry.
-Same data as MCP `get_company_market_environment`. One request = one API call from the monthly quota.
-
-</dd>
-</dl>
-
-### Usage
-
-<dl>
-<dd>
-
-**Sync**
-
-```python
-result = client.registers.with_raw_response.get_companies_krs_by_krs_market_environment("0000564138")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsMarketEnvironmentErrorBody
-```
-
-**Async**
-
-```python
-result = await async_client.registers.with_raw_response.get_companies_krs_by_krs_market_environment("0000564138")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsMarketEnvironmentErrorBody
-```
-
-</dd>
-</dl>
-
-### Parameters
-
-<dl>
-<dd>
-
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>krs</code> | <code>str</code> | KRS input is normalized by stripping non-digits and left-padding to 10 digits. |
-| <code>lang</code> | <code>[LangVariantImzanoOrStr](compabase/models/enums/lang_variant_imzano.py) \| None</code> | Language of summary, headlines and observations.<br>**Default**: <code>None</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](compabase/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
-
-</dd>
-</dl>
-
-### Response
-
-<dl>
-<dd>
-
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;dict&#91;str, Any&#93;, [GetCompaniesKrsByKrsMarketEnvironmentErrorBody](compabase/errors/get_companies_krs_by_krs_market_environment_error.py)&#93;</code>
-
-**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Market environment (null when no statistics match the company's industry).
-
-**On `Failure`**: `error` is <code>[GetCompaniesKrsByKrsMarketEnvironmentErrorBody](compabase/errors/get_companies_krs_by_krs_market_environment_error.py)</code>
-
-Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
-
-| Status | `error` is |
-| --- | --- |
-| 404 | <code>[RawError](compabase/core/results.py)</code> |
 | anything unmapped | <code>[RawError](compabase/core/results.py)</code> |
 
 </dd>
@@ -3584,7 +2965,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_companies_krs_by_krs_procurement_counterparties(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsProcurementCounterpartiesErrorBody]</code></summary>
+<summary><code>def get_companies_krs_by_krs_procurement_counterparties(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsProcurementCounterpartiesResponse, GetCompaniesKrsByKrsProcurementCounterpartiesErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -3613,7 +2994,7 @@ Same data as MCP `get_company_procurement_counterparties`. One request = one API
 result = client.registers.with_raw_response.get_companies_krs_by_krs_procurement_counterparties("0000001764")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsProcurementCounterpartiesResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsProcurementCounterpartiesErrorBody
 ```
@@ -3626,7 +3007,7 @@ result = await async_client.registers.with_raw_response.get_companies_krs_by_krs
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsProcurementCounterpartiesResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsProcurementCounterpartiesErrorBody
 ```
@@ -3652,9 +3033,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py), [GetCompaniesKrsByKrsProcurementCounterpartiesErrorBody](compabase/errors/get_companies_krs_by_krs_procurement_counterparties_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsProcurementCounterpartiesResponse](compabase/models/companies_krs_procurement_counterparties_response.py), [GetCompaniesKrsByKrsProcurementCounterpartiesErrorBody](compabase/errors/get_companies_krs_by_krs_procurement_counterparties_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py)</code> -- Counterparties (null when the company has no public procurement).
+**On `Success`**: `payload` is <code>[CompaniesKrsProcurementCounterpartiesResponse](compabase/models/companies_krs_procurement_counterparties_response.py)</code> -- Counterparties (null when the company has no public procurement).
 
 **On `Failure`**: `error` is <code>[GetCompaniesKrsByKrsProcurementCounterpartiesErrorBody](compabase/errors/get_companies_krs_by_krs_procurement_counterparties_error.py)</code>
 
@@ -3674,88 +3055,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_companies_krs_by_krs_procurement_disputes(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
-
-<dl>
-<dd>
-
-### Description
-
-<dl>
-<dd>
-
-National Appeal Chamber (Krajowa Izba Odwoławcza, KIO) rulings in public procurement disputes involving the company:
-appeal counts by outcome (upheld, dismissed, discontinued, rejected), cases as participant or contracting authority,
-and the list of rulings with case number, date, role, outcome, counterparty, topic and link.
-Same data as MCP `get_company_procurement_disputes`. One request = one API call from the monthly quota.
-
-</dd>
-</dl>
-
-### Usage
-
-<dl>
-<dd>
-
-**Sync**
-
-```python
-result = client.registers.with_raw_response.get_companies_krs_by_krs_procurement_disputes("0001052450")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type RawError
-```
-
-**Async**
-
-```python
-result = await async_client.registers.with_raw_response.get_companies_krs_by_krs_procurement_disputes("0001052450")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type RawError
-```
-
-</dd>
-</dl>
-
-### Parameters
-
-<dl>
-<dd>
-
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>krs</code> | <code>str</code> | KRS input is normalized by stripping non-digits and left-padding to 10 digits. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](compabase/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
-
-</dd>
-</dl>
-
-### Response
-
-<dl>
-<dd>
-
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](compabase/core/results.py)&#93;</code>
-
-**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- KIO rulings (null when none are on record).
-
-**On `Failure`**: `error` is <code>[RawError](compabase/core/results.py)</code>
-
-</dd>
-</dl>
-
-</dd>
-</dl>
-
-</details>
-
-<details>
-<summary><code>def get_companies_krs_by_krs_public_aid(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsPublicAidErrorBody]</code></summary>
+<summary><code>def get_companies_krs_by_krs_public_aid(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsPublicAidResponse, GetCompaniesKrsByKrsPublicAidErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -3783,7 +3083,7 @@ Same data as MCP `get_company_public_aid`. One request = one API call from the m
 result = client.registers.with_raw_response.get_companies_krs_by_krs_public_aid("0000028860")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsPublicAidResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsPublicAidErrorBody
 ```
@@ -3794,7 +3094,7 @@ match result:
 result = await async_client.registers.with_raw_response.get_companies_krs_by_krs_public_aid("0000028860")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsPublicAidResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsPublicAidErrorBody
 ```
@@ -3820,9 +3120,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py), [GetCompaniesKrsByKrsPublicAidErrorBody](compabase/errors/get_companies_krs_by_krs_public_aid_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsPublicAidResponse](compabase/models/companies_krs_public_aid_response.py), [GetCompaniesKrsByKrsPublicAidErrorBody](compabase/errors/get_companies_krs_by_krs_public_aid_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py)</code> -- Public aid cases of the company.
+**On `Success`**: `payload` is <code>[CompaniesKrsPublicAidResponse](compabase/models/companies_krs_public_aid_response.py)</code> -- Public aid cases of the company.
 
 **On `Failure`**: `error` is <code>[GetCompaniesKrsByKrsPublicAidErrorBody](compabase/errors/get_companies_krs_by_krs_public_aid_error.py)</code>
 
@@ -3842,257 +3142,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_companies_krs_by_krs_public_benefit(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetCompaniesKrsByKrsPublicBenefitErrorBody]</code></summary>
-
-<dl>
-<dd>
-
-### Description
-
-<dl>
-<dd>
-
-Whether the organisation is on the NIW-CRSO list of public benefit organisations eligible for 1.5% of personal income tax, and the amounts
-transferred by tax offices per year with approximate number of donors, national and regional rank and year-on-year change.
-Same data as MCP `get_company_public_benefit`. One request = one API call from the monthly quota.
-
-</dd>
-</dl>
-
-### Usage
-
-<dl>
-<dd>
-
-**Sync**
-
-```python
-result = client.registers.with_raw_response.get_companies_krs_by_krs_public_benefit("0000037904")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsPublicBenefitErrorBody
-```
-
-**Async**
-
-```python
-result = await async_client.registers.with_raw_response.get_companies_krs_by_krs_public_benefit("0000037904")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsPublicBenefitErrorBody
-```
-
-</dd>
-</dl>
-
-### Parameters
-
-<dl>
-<dd>
-
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>krs</code> | <code>str</code> | KRS input is normalized by stripping non-digits and left-padding to 10 digits. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](compabase/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
-
-</dd>
-</dl>
-
-### Response
-
-<dl>
-<dd>
-
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;dict&#91;str, Any&#93;, [GetCompaniesKrsByKrsPublicBenefitErrorBody](compabase/errors/get_companies_krs_by_krs_public_benefit_error.py)&#93;</code>
-
-**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- OPP data (null when the organisation is neither listed nor received transfers).
-
-**On `Failure`**: `error` is <code>[GetCompaniesKrsByKrsPublicBenefitErrorBody](compabase/errors/get_companies_krs_by_krs_public_benefit_error.py)</code>
-
-Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
-
-| Status | `error` is |
-| --- | --- |
-| 400, 401, 404, 429 | <code>[ErrorResponse](compabase/models/error_response.py)</code> |
-| anything unmapped | <code>[RawError](compabase/core/results.py)</code> |
-
-</dd>
-</dl>
-
-</dd>
-</dl>
-
-</details>
-
-<details>
-<summary><code>def get_companies_krs_by_krs_public_contracts(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
-
-<dl>
-<dd>
-
-### Description
-
-<dl>
-<dd>
-
-Contracts the company signed with public-sector bodies as contractor, from the Central Register of Contracts
-(CRU, Ministry of Finance): counts, total value in PLN/USD/EUR, number of buyers, top buyers and the list of contracts
-with date, subject (with EN/DE translation), value, buyer, status and link.
-Same data as MCP `get_company_public_contracts`. One request = one API call from the monthly quota.
-
-</dd>
-</dl>
-
-### Usage
-
-<dl>
-<dd>
-
-**Sync**
-
-```python
-result = client.registers.with_raw_response.get_companies_krs_by_krs_public_contracts("0001052309")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type RawError
-```
-
-**Async**
-
-```python
-result = await async_client.registers.with_raw_response.get_companies_krs_by_krs_public_contracts("0001052309")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type RawError
-```
-
-</dd>
-</dl>
-
-### Parameters
-
-<dl>
-<dd>
-
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>krs</code> | <code>str</code> | KRS input is normalized by stripping non-digits and left-padding to 10 digits. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](compabase/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
-
-</dd>
-</dl>
-
-### Response
-
-<dl>
-<dd>
-
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](compabase/core/results.py)&#93;</code>
-
-**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Public contracts (null when none are on record).
-
-**On `Failure`**: `error` is <code>[RawError](compabase/core/results.py)</code>
-
-</dd>
-</dl>
-
-</dd>
-</dl>
-
-</details>
-
-<details>
-<summary><code>def get_companies_krs_by_krs_rail_punctuality(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
-
-<dl>
-<dd>
-
-### Description
-
-<dl>
-<dd>
-
-Train punctuality of a passenger rail carrier from PKP PLK open rail data (last 30 days): runs, share on time
-(arrival at the final station under 6 minutes late, as in UTK statistics), average delay, cancellations,
-comparison with all carriers in Poland and rank, day-by-day series, punctuality by category/line, worst trains
-and runs, other carriers. `rail_punctuality` is null for companies that are not rail carriers.
-Same data as MCP `get_company_rail_punctuality`. One request = one API call from the monthly quota.
-
-</dd>
-</dl>
-
-### Usage
-
-<dl>
-<dd>
-
-**Sync**
-
-```python
-result = client.registers.with_raw_response.get_companies_krs_by_krs_rail_punctuality("0000929422")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type RawError
-```
-
-**Async**
-
-```python
-result = await async_client.registers.with_raw_response.get_companies_krs_by_krs_rail_punctuality("0000929422")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type RawError
-```
-
-</dd>
-</dl>
-
-### Parameters
-
-<dl>
-<dd>
-
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>krs</code> | <code>str</code> | KRS input is normalized by stripping non-digits and left-padding to 10 digits. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](compabase/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
-
-</dd>
-</dl>
-
-### Response
-
-<dl>
-<dd>
-
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](compabase/core/results.py)&#93;</code>
-
-**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Train punctuality (null when the company is not a rail carrier).
-
-**On `Failure`**: `error` is <code>[RawError](compabase/core/results.py)</code>
-
-</dd>
-</dl>
-
-</dd>
-</dl>
-
-</details>
-
-<details>
-<summary><code>def get_companies_krs_by_krs_real_estate(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsRealEstateErrorBody]</code></summary>
+<summary><code>def get_companies_krs_by_krs_real_estate(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsRealEstateResponse, GetCompaniesKrsByKrsRealEstateErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -4121,7 +3171,7 @@ Same data as MCP `get_company_real_estate`. One request = one API call from the 
 result = client.registers.with_raw_response.get_companies_krs_by_krs_real_estate("0000057567")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsRealEstateResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsRealEstateErrorBody
 ```
@@ -4132,7 +3182,7 @@ match result:
 result = await async_client.registers.with_raw_response.get_companies_krs_by_krs_real_estate("0000057567")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsRealEstateResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsRealEstateErrorBody
 ```
@@ -4158,9 +3208,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py), [GetCompaniesKrsByKrsRealEstateErrorBody](compabase/errors/get_companies_krs_by_krs_real_estate_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsRealEstateResponse](compabase/models/companies_krs_real_estate_response.py), [GetCompaniesKrsByKrsRealEstateErrorBody](compabase/errors/get_companies_krs_by_krs_real_estate_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py)</code> -- Real estate (null when the balance sheet shows none).
+**On `Success`**: `payload` is <code>[CompaniesKrsRealEstateResponse](compabase/models/companies_krs_real_estate_response.py)</code> -- Real estate (null when the balance sheet shows none).
 
 **On `Failure`**: `error` is <code>[GetCompaniesKrsByKrsRealEstateErrorBody](compabase/errors/get_companies_krs_by_krs_real_estate_error.py)</code>
 
@@ -4190,20 +3240,13 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 <dl>
 <dd>
 
-Sanctions and PEP screening for a KRS company.
+Official Polish Ministry of the Interior and Administration (MSWiA) sanctions listing
+for a KRS company matched by KRS, NIP, or REGON.
 
-Entries with `kind: entity` (or no `kind`) are the company itself on a sanctions list
-(MSWiA, EU, US, UK, World Bank), matched by KRS, NIP or REGON: the name on the list,
-listed and removed dates, restrictive measures and the legal grounds. Polish text stays
-in `measures` / `justification`; English and German are in `measures_i18n` /
-`justification_i18n`.
-
-Entries with `kind: person` are board members, proxies, owners and beneficial owners
-matched to sanctions lists (EU, UN, US, UK, MSWiA) or to PEP sources (Sejm, Wikidata,
-boards of companies majority-owned by the State Treasury): `list_kind`, `confidence`,
-the role in the company and public positions.
-
-`sanctions` is `null` when nothing matched.
+`sanctions` is `null` when the company is not on the list. When present, `entries`
+include the name on the list, listed and removed dates, restrictive measures, and
+the legal grounds. Polish text stays in `measures` / `justification`; English and
+German are in `measures_i18n` / `justification_i18n`.
 
 </dd>
 </dl>
@@ -4258,7 +3301,7 @@ match result:
 
 **Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsSanctionsResponse](compabase/models/companies_krs_sanctions_response.py), [GetCompaniesKrsByKrsSanctionsErrorBody](compabase/errors/get_companies_krs_by_krs_sanctions_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[CompaniesKrsSanctionsResponse](compabase/models/companies_krs_sanctions_response.py)</code> -- Sanctions and PEP payload. `sanctions` is null when nothing matched.
+**On `Success`**: `payload` is <code>[CompaniesKrsSanctionsResponse](compabase/models/companies_krs_sanctions_response.py)</code> -- Sanctions payload. `sanctions` is null when the company is not listed.
 
 **On `Failure`**: `error` is <code>[GetCompaniesKrsByKrsSanctionsErrorBody](compabase/errors/get_companies_krs_by_krs_sanctions_error.py)</code>
 
@@ -4278,7 +3321,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_companies_krs_by_krs_secured_liabilities(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsSecuredLiabilitiesErrorBody]</code></summary>
+<summary><code>def get_companies_krs_by_krs_secured_liabilities(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsSecuredLiabilitiesResponse, GetCompaniesKrsByKrsSecuredLiabilitiesErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -4307,7 +3350,7 @@ Same data as MCP `get_company_secured_liabilities`. One request = one API call f
 result = client.registers.with_raw_response.get_companies_krs_by_krs_secured_liabilities("0000759658")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsSecuredLiabilitiesResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsSecuredLiabilitiesErrorBody
 ```
@@ -4318,7 +3361,7 @@ match result:
 result = await async_client.registers.with_raw_response.get_companies_krs_by_krs_secured_liabilities("0000759658")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsSecuredLiabilitiesResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsSecuredLiabilitiesErrorBody
 ```
@@ -4344,9 +3387,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py), [GetCompaniesKrsByKrsSecuredLiabilitiesErrorBody](compabase/errors/get_companies_krs_by_krs_secured_liabilities_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsSecuredLiabilitiesResponse](compabase/models/companies_krs_secured_liabilities_response.py), [GetCompaniesKrsByKrsSecuredLiabilitiesErrorBody](compabase/errors/get_companies_krs_by_krs_secured_liabilities_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py)</code> -- Secured liabilities (null when nothing is disclosed).
+**On `Success`**: `payload` is <code>[CompaniesKrsSecuredLiabilitiesResponse](compabase/models/companies_krs_secured_liabilities_response.py)</code> -- Secured liabilities (null when nothing is disclosed).
 
 **On `Failure`**: `error` is <code>[GetCompaniesKrsByKrsSecuredLiabilitiesErrorBody](compabase/errors/get_companies_krs_by_krs_secured_liabilities_error.py)</code>
 
@@ -4366,7 +3409,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_companies_krs_by_krs_tenders(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsTendersErrorBody]</code></summary>
+<summary><code>def get_companies_krs_by_krs_tenders(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsTendersResponse, GetCompaniesKrsByKrsTendersErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -4394,7 +3437,7 @@ Same data as MCP `get_company_public_tenders / get_company_eu_tenders`. One requ
 result = client.registers.with_raw_response.get_companies_krs_by_krs_tenders("0000028860")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsTendersResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsTendersErrorBody
 ```
@@ -4405,7 +3448,7 @@ match result:
 result = await async_client.registers.with_raw_response.get_companies_krs_by_krs_tenders("0000028860")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsTendersResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsTendersErrorBody
 ```
@@ -4431,9 +3474,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py), [GetCompaniesKrsByKrsTendersErrorBody](compabase/errors/get_companies_krs_by_krs_tenders_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsTendersResponse](compabase/models/companies_krs_tenders_response.py), [GetCompaniesKrsByKrsTendersErrorBody](compabase/errors/get_companies_krs_by_krs_tenders_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py)</code> -- `national` (BZP) and `eu` (TED) procurement of the company.
+**On `Success`**: `payload` is <code>[CompaniesKrsTendersResponse](compabase/models/companies_krs_tenders_response.py)</code> -- `national` (BZP) and `eu` (TED) procurement of the company.
 
 **On `Failure`**: `error` is <code>[GetCompaniesKrsByKrsTendersErrorBody](compabase/errors/get_companies_krs_by_krs_tenders_error.py)</code>
 
@@ -4453,176 +3496,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_companies_krs_by_krs_trademarks(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
-
-<dl>
-<dd>
-
-### Description
-
-<dl>
-<dd>
-
-Trademarks owned or applied for by the company in the Polish Patent Office (UPRP): counts (total, active, pending),
-first and last application date and the list with number, name, type, status, dates, Nice classes and link.
-Same data as MCP `get_company_trademarks`. One request = one API call from the monthly quota.
-
-</dd>
-</dl>
-
-### Usage
-
-<dl>
-<dd>
-
-**Sync**
-
-```python
-result = client.registers.with_raw_response.get_companies_krs_by_krs_trademarks("0000300067")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type RawError
-```
-
-**Async**
-
-```python
-result = await async_client.registers.with_raw_response.get_companies_krs_by_krs_trademarks("0000300067")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type RawError
-```
-
-</dd>
-</dl>
-
-### Parameters
-
-<dl>
-<dd>
-
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>krs</code> | <code>str</code> | KRS input is normalized by stripping non-digits and left-padding to 10 digits. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](compabase/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
-
-</dd>
-</dl>
-
-### Response
-
-<dl>
-<dd>
-
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](compabase/core/results.py)&#93;</code>
-
-**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Trademarks (null when none are on record).
-
-**On `Failure`**: `error` is <code>[RawError](compabase/core/results.py)</code>
-
-</dd>
-</dl>
-
-</dd>
-</dl>
-
-</details>
-
-<details>
-<summary><code>def get_companies_krs_by_krs_transport_licenses(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetCompaniesKrsByKrsTransportLicensesErrorBody]</code></summary>
-
-<dl>
-<dd>
-
-### Description
-
-<dl>
-<dd>
-
-KREPTD register of road transport undertakings (GITD) — EU community licences (goods over / up to 3.5 t,
-passengers) and national road carrier permits with number, status (`valid`, `suspended`, `withdrawn`,
-`revoked`, `expired`, …), issue and expiry dates, issuing authority, vehicle counts, current certified
-copies (wypisy) and `fleet_estimate` (max of permit vehicles, licence vehicles and current certified copies).
-Keyed by NIP. Same data as MCP `get_company_transport_licenses`. One request = one API call from the monthly quota.
-
-</dd>
-</dl>
-
-### Usage
-
-<dl>
-<dd>
-
-**Sync**
-
-```python
-result = client.registers.with_raw_response.get_companies_krs_by_krs_transport_licenses("0000044183")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsTransportLicensesErrorBody
-```
-
-**Async**
-
-```python
-result = await async_client.registers.with_raw_response.get_companies_krs_by_krs_transport_licenses("0000044183")
-match result:
-    case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type dict[str, Any]
-    case Failure(error=error):
-        ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsTransportLicensesErrorBody
-```
-
-</dd>
-</dl>
-
-### Parameters
-
-<dl>
-<dd>
-
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>krs</code> | <code>str</code> | KRS input is normalized by stripping non-digits and left-padding to 10 digits. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](compabase/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
-
-</dd>
-</dl>
-
-### Response
-
-<dl>
-<dd>
-
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;dict&#91;str, Any&#93;, [GetCompaniesKrsByKrsTransportLicensesErrorBody](compabase/errors/get_companies_krs_by_krs_transport_licenses_error.py)&#93;</code>
-
-**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- KREPTD entry (`transport` is null when the company holds no licence or permit).
-
-**On `Failure`**: `error` is <code>[GetCompaniesKrsByKrsTransportLicensesErrorBody](compabase/errors/get_companies_krs_by_krs_transport_licenses_error.py)</code>
-
-Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
-
-| Status | `error` is |
-| --- | --- |
-| 400, 401, 404, 429 | <code>[ErrorResponse](compabase/models/error_response.py)</code> |
-| anything unmapped | <code>[RawError](compabase/core/results.py)</code> |
-
-</dd>
-</dl>
-
-</dd>
-</dl>
-
-</details>
-
-<details>
-<summary><code>def get_companies_krs_by_krs_waste_registry(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsBeneficiariesResponse, GetCompaniesKrsByKrsWasteRegistryErrorBody]</code></summary>
+<summary><code>def get_companies_krs_by_krs_waste_registry(krs: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CompaniesKrsWasteRegistryResponse, GetCompaniesKrsByKrsWasteRegistryErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -4650,7 +3524,7 @@ Same data as MCP `get_company_waste_registry`. One request = one API call from t
 result = client.registers.with_raw_response.get_companies_krs_by_krs_waste_registry("0000028860")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsWasteRegistryResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsWasteRegistryErrorBody
 ```
@@ -4661,7 +3535,7 @@ match result:
 result = await async_client.registers.with_raw_response.get_companies_krs_by_krs_waste_registry("0000028860")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type CompaniesKrsBeneficiariesResponse
+        ...  # TODO: Handle 'payload' of type CompaniesKrsWasteRegistryResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetCompaniesKrsByKrsWasteRegistryErrorBody
 ```
@@ -4687,9 +3561,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py), [GetCompaniesKrsByKrsWasteRegistryErrorBody](compabase/errors/get_companies_krs_by_krs_waste_registry_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](compabase/core/results.py)&#91;[CompaniesKrsWasteRegistryResponse](compabase/models/companies_krs_waste_registry_response.py), [GetCompaniesKrsByKrsWasteRegistryErrorBody](compabase/errors/get_companies_krs_by_krs_waste_registry_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[CompaniesKrsBeneficiariesResponse](compabase/models/companies_krs_beneficiaries_response.py)</code> -- BDO entry (null when the company is not registered).
+**On `Success`**: `payload` is <code>[CompaniesKrsWasteRegistryResponse](compabase/models/companies_krs_waste_registry_response.py)</code> -- BDO entry (null when the company is not registered).
 
 **On `Failure`**: `error` is <code>[GetCompaniesKrsByKrsWasteRegistryErrorBody](compabase/errors/get_companies_krs_by_krs_waste_registry_error.py)</code>
 
@@ -4800,7 +3674,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Tenders](compabase/apis/tenders.py)
 
 <details>
-<summary><code>def get_tenders(*, status: StatusGetTendersOrStr | None = None, industry: str | None = None, source: SourceGetTendersOrStr | None = None, region: str | None = None, city: str | None = None, postal: str | None = None, kind: Kind1GetTendersOrStr | None = None, value_min: float | None = None, value_max: float | None = None, currency: CurrencyGetTendersOrStr | None = None, limit: LimitGetTendersOrInt | None = None, offset: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetTendersErrorBody]</code></summary>
+<summary><code>def get_tenders(*, status: StatusOrStr | None = None, industry: str | None = None, source: SourceOrStr | None = None, region: str | None = None, city: str | None = None, postal: str | None = None, kind: KindOrStr | None = None, value_min: float | None = None, value_max: float | None = None, currency: CurrencyOrStr | None = None, limit: LimitOrInt | None = None, offset: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetTendersErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -4853,17 +3727,17 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>status</code> | <code>[StatusGetTendersOrStr](compabase/models/enums/status_get_tenders.py) \| None</code> | Open tenders or awarded contracts.<br>**Default**: <code>None</code> |
+| <code>status</code> | <code>[StatusOrStr](compabase/models/enums/status.py) \| None</code> | Open tenders or awarded contracts.<br>**Default**: <code>None</code> |
 | <code>industry</code> | <code>str \| None</code> | CPV group or 2-digit CPV division.<br>**Default**: <code>None</code> |
-| <code>source</code> | <code>[SourceGetTendersOrStr](compabase/models/enums/source_get_tenders.py) \| None</code> | National (BZP) or EU (TED) notices.<br>**Default**: <code>None</code> |
+| <code>source</code> | <code>[SourceOrStr](compabase/models/enums/source.py) \| None</code> | National (BZP) or EU (TED) notices.<br>**Default**: <code>None</code> |
 | <code>region</code> | <code>str \| None</code> | Voivodeship.<br>**Default**: <code>None</code> |
 | <code>city</code> | <code>str \| None</code> | City of the contracting authority.<br>**Default**: <code>None</code> |
 | <code>postal</code> | <code>str \| None</code> | Postal code prefix.<br>**Default**: <code>None</code> |
-| <code>kind</code> | <code>[Kind1GetTendersOrStr](compabase/models/enums/kind1_get_tenders.py) \| None</code> | Contract type.<br>**Default**: <code>None</code> |
+| <code>kind</code> | <code>[KindOrStr](compabase/models/enums/kind.py) \| None</code> | Contract type.<br>**Default**: <code>None</code> |
 | <code>value_min</code> | <code>float \| None</code> | Minimum estimated value (in `currency`).<br>**Default**: <code>None</code> |
 | <code>value_max</code> | <code>float \| None</code> | Maximum estimated value (in `currency`).<br>**Default**: <code>None</code> |
-| <code>currency</code> | <code>[CurrencyGetTendersOrStr](compabase/models/enums/currency_get_tenders.py) \| None</code> | Currency of value filters and returned values.<br>**Default**: <code>None</code> |
-| <code>limit</code> | <code>[LimitGetTendersOrInt](compabase/models/enums/limit_get_tenders.py) \| None</code> | Page size.<br>**Default**: <code>None</code> |
+| <code>currency</code> | <code>[CurrencyOrStr](compabase/models/enums/currency.py) \| None</code> | Currency of value filters and returned values.<br>**Default**: <code>None</code> |
+| <code>limit</code> | <code>[LimitOrInt](compabase/models/enums/limit.py) \| None</code> | Page size.<br>**Default**: <code>None</code> |
 | <code>offset</code> | <code>int \| None</code> | Zero-based offset (max 2000).<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](compabase/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
@@ -4897,7 +3771,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_tenders_awards(*, industry: IndustryGetTendersAwardsOrStr | None = None, min_: MinGetTendersAwardsOrInt | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetTendersAwardsErrorBody]</code></summary>
+<summary><code>def get_tenders_awards(*, industry: IndustryOrStr | None = None, min_: MinOrInt | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetTendersAwardsErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -4949,8 +3823,8 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>industry</code> | <code>[IndustryGetTendersAwardsOrStr](compabase/models/enums/industry_get_tenders_awards.py) \| None</code> | Industry filter.<br>**Default**: <code>None</code> |
-| <code>min_</code> | <code>[MinGetTendersAwardsOrInt](compabase/models/enums/min_get_tenders_awards.py) \| None</code> | Minimum contract value in PLN (default 1000000).<br>**Default**: <code>None</code> |
+| <code>industry</code> | <code>[IndustryOrStr](compabase/models/enums/industry.py) \| None</code> | Industry filter.<br>**Default**: <code>None</code> |
+| <code>min_</code> | <code>[MinOrInt](compabase/models/enums/min.py) \| None</code> | Minimum contract value in PLN (default 1000000).<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](compabase/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>

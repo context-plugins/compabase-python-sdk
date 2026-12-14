@@ -9,56 +9,7 @@ The Compabase SDK for Python provides access to the Compabase REST APIs from Pyt
 > **[SDK map](sdk-map.md)** -- a lookup index of the SDK's entire Python surface. Consult it before
 > scanning the source tree; details under [SDK map](#sdk-map).
 
-### Introduction
-Versioned JSON API for Polish company data: KRS search and full profiles, CEIDG (sole
-proprietors) by NIP, financial statements and document inventory, peer statistics,
-company connections, news/UGC, Warsaw Stock Exchange (GPW) listings, and watchlist management.
-
-### Base URL
-`https://compabase.com/api/v1/`
-
-### Authentication
-Send your key in header `X-API-Key: ` or `Authorization: Bearer `.
-
-API keys are self-service: create a free account, then generate and manage your keys in the
-API key dashboard.
-Usage is billed according to your plan. See the
-pricing page for details.
-
-Authenticated requests return **contact email** on company profiles and search rows when
-available (same data as the logged-in web UI). Public unauthenticated site pages still gate emails.
-
-### Error Model
-`{ "statusCode": 400, "statusMessage": "...", "message": "...", "data": { "error": { "code": "...", "message": "...", "details": { ... } } } }`
-
-The outer envelope (`statusCode`, `statusMessage`, `message`) is set by the Nitro server framework.
-The domain error object lives under `data.error` with a machine-readable `code`, a human-readable
-`message`, and optional `details`.
-
-### Validation Rules
-- invalid numeric ranges (`*_min > *_max`) -> `400 INVALID_RANGE`
-- invalid booleans (`primary_only`, `has_email`, `has_website`, `status_active`) -> `400 INVALID_BOOLEAN`
-- invalid cursor UUID -> `400 INVALID_CURSOR`
-- invalid KRS format -> `400 INVALID_KRS`
-- invalid NIP format -> `400 INVALID_NIP`
-- too-short keyword token ( `400 INVALID_KEYWORDS`
-- mutually exclusive parameters supplied together (e.g. `cursor` and `offset`) -> `400 CONFLICTING_PARAMETERS`
-
-### Quota Accounting
-Each key is tied to your account plan and has a monthly `api_requests` limit that resets
-with the UTC calendar month (see `GET /usage` for `monthUtc` / `resetsAtUtc`). Limits by
-plan: Free 100, Pro 5 000, Scale 100 000, Enterprise – custom.
-
-- quota is consumed by authenticated `/api/v1` requests, except `GET /usage`
-- requests that fail before authentication succeeds (`401`) do not consume quota
-- requests rejected because quota is already exhausted (`429`) do not consume additional quota
-- other authenticated responses, including `200`, `400`, and `404`, consume quota
-
-### Bulk pulls
-Use `GET /companies/export` (or `GET /companies` with `limit` up to **500**) plus cursor
-pagination (`cursor` = last `entity_id`) to enrich large lists. Each page consumes **one**
-`api_requests` unit — not the portal/MCP `export_companies` meter. For a full profile,
-call `GET /companies/krs/{krs}` once per company.
+Operations tagged Companies across 2 of this provider's published API definitions: compabase-openapi.yaml, compabase-openapi.yaml. Each path carries the servers of the definition it was published in.
 
 ---
 
@@ -129,14 +80,15 @@ Alternatively, scope it -- `async with AsyncCompabaseClient(...) as client:` clo
 
 ## Usage
 
-Two generated references cover the SDK; each answers a different question:
+Three generated references cover the SDK; each answers a different question:
 
 | Reference | For |
 | --- | --- |
 | **[API Reference](api-reference.md)** | Usage guidance for a single **parsed** operation: `client.<group>.<operation>(...)` returns the typed payload and raises `ApiError` on any non-2xx, with `.error` the typed error body, or `RawError` for a status the operation does not document. |
 | **[Raw API Reference](raw-api-reference.md)** | The same for the **raw** variant: `client.<group>.with_raw_response.<operation>(...)` returns `ApiResult[T, E]` and never raises for an API error. |
+| **[Webhook Reference](webhook-reference.md)** | Receiving the webhooks the API sends, with a sample. |
 
-Both API references carry every one of the 58 operations, with a sync and an async sample and a parameter table each.
+Both API references carry every one of the 45 operations, with a sync and an async sample and a parameter table each.
 
 ## Authentication
 
@@ -160,7 +112,7 @@ Everything the SDK raises for a call derives from `SdkError`, which names the ca
 from compabase.core import ApiError, SdkConnectionError, SdkError
 
 try:
-    response = client.companies.get_ceidg_nip_by_nip("7712488697")
+    response = client.companies.get_ceidg_nip_by_nip("7712488697", locale=Locale.EN)
 except ApiError as e:
     # An error status: the decoded body is e.error.
     print(e.status_code, e.error)

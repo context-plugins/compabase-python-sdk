@@ -19,13 +19,13 @@ from ..core import (
 )
 from ..errors.get_tenders_awards_error import GetTendersAwardsErrorBody, get_tenders_awards_error_mapper
 from ..errors.get_tenders_error import GetTendersErrorBody, get_tenders_error_mapper
-from ..models.enums.currency_get_tenders import CurrencyGetTendersOrStr
-from ..models.enums.industry_get_tenders_awards import IndustryGetTendersAwardsOrStr
-from ..models.enums.kind1_get_tenders import Kind1GetTendersOrStr
-from ..models.enums.limit_get_tenders import LimitGetTendersOrInt
-from ..models.enums.min_get_tenders_awards import MinGetTendersAwardsOrInt
-from ..models.enums.source_get_tenders import SourceGetTendersOrStr
-from ..models.enums.status_get_tenders import StatusGetTendersOrStr
+from ..models.enums.currency import CurrencyOrStr
+from ..models.enums.industry import IndustryOrStr
+from ..models.enums.kind import KindOrStr
+from ..models.enums.limit import LimitOrInt
+from ..models.enums.min import MinOrInt
+from ..models.enums.source import SourceOrStr
+from ..models.enums.status import StatusOrStr
 from ..server.server import Server
 
 
@@ -36,17 +36,17 @@ class Tenders:
     def get_tenders(
         self,
         *,
-        status: StatusGetTendersOrStr | None = None,
+        status: StatusOrStr | None = None,
         industry: str | None = None,
-        source: SourceGetTendersOrStr | None = None,
+        source: SourceOrStr | None = None,
         region: str | None = None,
         city: str | None = None,
         postal: str | None = None,
-        kind: Kind1GetTendersOrStr | None = None,
+        kind: KindOrStr | None = None,
         value_min: float | None = None,
         value_max: float | None = None,
-        currency: CurrencyGetTendersOrStr | None = None,
-        limit: LimitGetTendersOrInt | None = None,
+        currency: CurrencyOrStr | None = None,
+        limit: LimitOrInt | None = None,
         offset: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> dict[str, Any]:
@@ -97,8 +97,8 @@ class Tenders:
     def get_tenders_awards(
         self,
         *,
-        industry: IndustryGetTendersAwardsOrStr | None = None,
-        min_: MinGetTendersAwardsOrInt | None = None,
+        industry: IndustryOrStr | None = None,
+        min_: MinOrInt | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> dict[str, Any]:
         """Largest recent public contract awards in Poland with the winning company (KRS when matched).
@@ -132,17 +132,17 @@ class AsyncTenders:
     async def get_tenders(
         self,
         *,
-        status: StatusGetTendersOrStr | None = None,
+        status: StatusOrStr | None = None,
         industry: str | None = None,
-        source: SourceGetTendersOrStr | None = None,
+        source: SourceOrStr | None = None,
         region: str | None = None,
         city: str | None = None,
         postal: str | None = None,
-        kind: Kind1GetTendersOrStr | None = None,
+        kind: KindOrStr | None = None,
         value_min: float | None = None,
         value_max: float | None = None,
-        currency: CurrencyGetTendersOrStr | None = None,
-        limit: LimitGetTendersOrInt | None = None,
+        currency: CurrencyOrStr | None = None,
+        limit: LimitOrInt | None = None,
         offset: int | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> dict[str, Any]:
@@ -193,8 +193,8 @@ class AsyncTenders:
     async def get_tenders_awards(
         self,
         *,
-        industry: IndustryGetTendersAwardsOrStr | None = None,
-        min_: MinGetTendersAwardsOrInt | None = None,
+        industry: IndustryOrStr | None = None,
+        min_: MinOrInt | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> dict[str, Any]:
         """Largest recent public contract awards in Poland with the winning company (KRS when matched).
@@ -227,17 +227,17 @@ class TendersWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
     def get_tenders(
         self,
         *,
-        status: StatusGetTendersOrStr | None = None,
+        status: StatusOrStr | None = None,
         industry: str | None = None,
-        source: SourceGetTendersOrStr | None = None,
+        source: SourceOrStr | None = None,
         region: str | None = None,
         city: str | None = None,
         postal: str | None = None,
-        kind: Kind1GetTendersOrStr | None = None,
+        kind: KindOrStr | None = None,
         value_min: float | None = None,
         value_max: float | None = None,
-        currency: CurrencyGetTendersOrStr | None = None,
-        limit: LimitGetTendersOrInt | None = None,
+        currency: CurrencyOrStr | None = None,
+        limit: LimitOrInt | None = None,
         offset: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[dict[str, Any], GetTendersErrorBody]:
@@ -266,17 +266,17 @@ class TendersWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             http_method="GET",
             url_template=self._server.default("/tenders"),
             query_params=[
-                param[StatusGetTendersOrStr | None]("status", status),
+                param[StatusOrStr | None]("status", status),
                 param[str | None]("industry", industry),
-                param[SourceGetTendersOrStr | None]("source", source),
+                param[SourceOrStr | None]("source", source),
                 param[str | None]("region", region),
                 param[str | None]("city", city),
                 param[str | None]("postal", postal),
-                param[Kind1GetTendersOrStr | None]("kind", kind),
+                param[KindOrStr | None]("kind", kind),
                 param[float | None]("value_min", value_min),
                 param[float | None]("value_max", value_max),
-                param[CurrencyGetTendersOrStr | None]("currency", currency),
-                param[LimitGetTendersOrInt | None]("limit", limit),
+                param[CurrencyOrStr | None]("currency", currency),
+                param[LimitOrInt | None]("limit", limit),
                 param[int | None]("offset", offset),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_auth, self._auth.bearer_auth),
@@ -288,8 +288,8 @@ class TendersWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
     def get_tenders_awards(
         self,
         *,
-        industry: IndustryGetTendersAwardsOrStr | None = None,
-        min_: MinGetTendersAwardsOrInt | None = None,
+        industry: IndustryOrStr | None = None,
+        min_: MinOrInt | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[dict[str, Any], GetTendersAwardsErrorBody]:
         """Largest recent public contract awards in Poland with the winning company (KRS when matched).
@@ -305,10 +305,7 @@ class TendersWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
         return self._client.execute(
             http_method="GET",
             url_template=self._server.default("/tenders/awards"),
-            query_params=[
-                param[IndustryGetTendersAwardsOrStr | None]("industry", industry),
-                param[MinGetTendersAwardsOrInt | None]("min", min_),
-            ],
+            query_params=[param[IndustryOrStr | None]("industry", industry), param[MinOrInt | None]("min", min_)],
             auth_scheme=AnySchemes(self._auth.api_key_auth, self._auth.bearer_auth),
             decoder=json_decoder[dict[str, Any]],
             error_mapper=get_tenders_awards_error_mapper,
@@ -320,17 +317,17 @@ class AsyncTendersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
     async def get_tenders(
         self,
         *,
-        status: StatusGetTendersOrStr | None = None,
+        status: StatusOrStr | None = None,
         industry: str | None = None,
-        source: SourceGetTendersOrStr | None = None,
+        source: SourceOrStr | None = None,
         region: str | None = None,
         city: str | None = None,
         postal: str | None = None,
-        kind: Kind1GetTendersOrStr | None = None,
+        kind: KindOrStr | None = None,
         value_min: float | None = None,
         value_max: float | None = None,
-        currency: CurrencyGetTendersOrStr | None = None,
-        limit: LimitGetTendersOrInt | None = None,
+        currency: CurrencyOrStr | None = None,
+        limit: LimitOrInt | None = None,
         offset: int | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[dict[str, Any], GetTendersErrorBody]:
@@ -359,17 +356,17 @@ class AsyncTendersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             http_method="GET",
             url_template=self._server.default("/tenders"),
             query_params=[
-                param[StatusGetTendersOrStr | None]("status", status),
+                param[StatusOrStr | None]("status", status),
                 param[str | None]("industry", industry),
-                param[SourceGetTendersOrStr | None]("source", source),
+                param[SourceOrStr | None]("source", source),
                 param[str | None]("region", region),
                 param[str | None]("city", city),
                 param[str | None]("postal", postal),
-                param[Kind1GetTendersOrStr | None]("kind", kind),
+                param[KindOrStr | None]("kind", kind),
                 param[float | None]("value_min", value_min),
                 param[float | None]("value_max", value_max),
-                param[CurrencyGetTendersOrStr | None]("currency", currency),
-                param[LimitGetTendersOrInt | None]("limit", limit),
+                param[CurrencyOrStr | None]("currency", currency),
+                param[LimitOrInt | None]("limit", limit),
                 param[int | None]("offset", offset),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_auth, self._auth.bearer_auth),
@@ -381,8 +378,8 @@ class AsyncTendersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
     async def get_tenders_awards(
         self,
         *,
-        industry: IndustryGetTendersAwardsOrStr | None = None,
-        min_: MinGetTendersAwardsOrInt | None = None,
+        industry: IndustryOrStr | None = None,
+        min_: MinOrInt | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[dict[str, Any], GetTendersAwardsErrorBody]:
         """Largest recent public contract awards in Poland with the winning company (KRS when matched).
@@ -398,10 +395,7 @@ class AsyncTendersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         return await self._client.execute(
             http_method="GET",
             url_template=self._server.default("/tenders/awards"),
-            query_params=[
-                param[IndustryGetTendersAwardsOrStr | None]("industry", industry),
-                param[MinGetTendersAwardsOrInt | None]("min", min_),
-            ],
+            query_params=[param[IndustryOrStr | None]("industry", industry), param[MinOrInt | None]("min", min_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_auth, self._auth.bearer_auth),
             decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_tenders_awards_error_mapper,

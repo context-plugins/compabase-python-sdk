@@ -10,7 +10,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /tenders`
 - **Auth**: `api_key_auth` OR `bearer_auth`
-- **Signature**: `def get_tenders(*, status: StatusGetTendersOrStr | None = None, industry: str | None = None, source: SourceGetTendersOrStr | None = None, region: str | None = None, city: str | None = None, postal: str | None = None, kind: Kind1GetTendersOrStr | None = None, value_min: float | None = None, value_max: float | None = None, currency: CurrencyGetTendersOrStr | None = None, limit: LimitGetTendersOrInt | None = None, offset: int | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_tenders(*, status: StatusOrStr | None = None, industry: str | None = None, source: SourceOrStr | None = None, region: str | None = None, city: str | None = None, postal: str | None = None, kind: KindOrStr | None = None, value_min: float | None = None, value_max: float | None = None, currency: CurrencyOrStr | None = None, limit: LimitOrInt | None = None, offset: int | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `status` — query · `industry` — query · `source` — query · `region` — query · `city` — query · `postal` — query · `kind` — query · `value_min` — query · `value_max` — query · `currency` — query · `limit` — query · `offset` — query
 - **Returns (parsed)**: `dict[str, Any]`
 - **Returns (raw)**: `ApiResult[dict[str, Any], GetTendersErrorBody]`
@@ -19,11 +19,11 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `StatusGetTendersOrStr` | `compabase/models/enums/status_get_tenders.py` |
-| `SourceGetTendersOrStr` | `compabase/models/enums/source_get_tenders.py` |
-| `Kind1GetTendersOrStr` | `compabase/models/enums/kind1_get_tenders.py` |
-| `CurrencyGetTendersOrStr` | `compabase/models/enums/currency_get_tenders.py` |
-| `LimitGetTendersOrInt` | `compabase/models/enums/limit_get_tenders.py` |
+| `StatusOrStr` | `compabase/models/enums/status.py` |
+| `SourceOrStr` | `compabase/models/enums/source.py` |
+| `KindOrStr` | `compabase/models/enums/kind.py` |
+| `CurrencyOrStr` | `compabase/models/enums/currency.py` |
+| `LimitOrInt` | `compabase/models/enums/limit.py` |
 | `GetTendersErrorBody` | `compabase/errors/get_tenders_error.py` |
 | `ErrorResponse` | `compabase/models/error_response.py` |
 
@@ -31,7 +31,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /tenders/awards`
 - **Auth**: `api_key_auth` OR `bearer_auth`
-- **Signature**: `def get_tenders_awards(*, industry: IndustryGetTendersAwardsOrStr | None = None, min_: MinGetTendersAwardsOrInt | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_tenders_awards(*, industry: IndustryOrStr | None = None, min_: MinOrInt | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `industry` — query · `min_` — query `min`
 - **Returns (parsed)**: `dict[str, Any]`
 - **Returns (raw)**: `ApiResult[dict[str, Any], GetTendersAwardsErrorBody]`
@@ -40,8 +40,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `IndustryGetTendersAwardsOrStr` | `compabase/models/enums/industry_get_tenders_awards.py` |
-| `MinGetTendersAwardsOrInt` | `compabase/models/enums/min_get_tenders_awards.py` |
+| `IndustryOrStr` | `compabase/models/enums/industry.py` |
+| `MinOrInt` | `compabase/models/enums/min.py` |
 | `GetTendersAwardsErrorBody` | `compabase/errors/get_tenders_awards_error.py` |
 | `ErrorResponse` | `compabase/models/error_response.py` |
 

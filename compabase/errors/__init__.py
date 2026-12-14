@@ -3,14 +3,6 @@ from .delete_watchlist_krs_by_krs_error import (
     delete_watchlist_krs_by_krs_error_mapper,
 )
 from .get_ceidg_nip_by_nip_error import GetCeidgNipByNipErrorBody, get_ceidg_nip_by_nip_error_mapper
-from .get_ceidg_nip_by_nip_facilities_error import (
-    GetCeidgNipByNipFacilitiesErrorBody,
-    get_ceidg_nip_by_nip_facilities_error_mapper,
-)
-from .get_ceidg_nip_by_nip_market_environment_error import (
-    GetCeidgNipByNipMarketEnvironmentErrorBody,
-    get_ceidg_nip_by_nip_market_environment_error_mapper,
-)
 from .get_ceidg_nip_by_nip_nfz_queues_error import (
     GetCeidgNipByNipNfzQueuesErrorBody,
     get_ceidg_nip_by_nip_nfz_queues_error_mapper,
@@ -18,10 +10,6 @@ from .get_ceidg_nip_by_nip_nfz_queues_error import (
 from .get_ceidg_nip_by_nip_procurement_counterparties_error import (
     GetCeidgNipByNipProcurementCounterpartiesErrorBody,
     get_ceidg_nip_by_nip_procurement_counterparties_error_mapper,
-)
-from .get_ceidg_nip_by_nip_transport_licenses_error import (
-    GetCeidgNipByNipTransportLicensesErrorBody,
-    get_ceidg_nip_by_nip_transport_licenses_error_mapper,
 )
 from .get_ceidg_nip_by_nip_website_facts_error import (
     GetCeidgNipByNipWebsiteFactsErrorBody,
@@ -37,10 +25,6 @@ from .get_companies_krs_by_krs_beneficiaries_error import (
 from .get_companies_krs_by_krs_connections_error import (
     GetCompaniesKrsByKrsConnectionsErrorBody,
     get_companies_krs_by_krs_connections_error_mapper,
-)
-from .get_companies_krs_by_krs_corporate_tax_error import (
-    GetCompaniesKrsByKrsCorporateTaxErrorBody,
-    get_companies_krs_by_krs_corporate_tax_error_mapper,
 )
 from .get_companies_krs_by_krs_court_gazette_error import (
     GetCompaniesKrsByKrsCourtGazetteErrorBody,
@@ -58,10 +42,6 @@ from .get_companies_krs_by_krs_eu_funds_error import (
 from .get_companies_krs_by_krs_eu_grants_error import (
     GetCompaniesKrsByKrsEuGrantsErrorBody,
     get_companies_krs_by_krs_eu_grants_error_mapper,
-)
-from .get_companies_krs_by_krs_facilities_error import (
-    GetCompaniesKrsByKrsFacilitiesErrorBody,
-    get_companies_krs_by_krs_facilities_error_mapper,
 )
 from .get_companies_krs_by_krs_filing_timeliness_error import (
     GetCompaniesKrsByKrsFilingTimelinessErrorBody,
@@ -91,10 +71,6 @@ from .get_companies_krs_by_krs_insolvency_error import (
     GetCompaniesKrsByKrsInsolvencyErrorBody,
     get_companies_krs_by_krs_insolvency_error_mapper,
 )
-from .get_companies_krs_by_krs_market_environment_error import (
-    GetCompaniesKrsByKrsMarketEnvironmentErrorBody,
-    get_companies_krs_by_krs_market_environment_error_mapper,
-)
 from .get_companies_krs_by_krs_news_error import (
     GetCompaniesKrsByKrsNewsErrorBody,
     get_companies_krs_by_krs_news_error_mapper,
@@ -114,10 +90,6 @@ from .get_companies_krs_by_krs_procurement_counterparties_error import (
 from .get_companies_krs_by_krs_public_aid_error import (
     GetCompaniesKrsByKrsPublicAidErrorBody,
     get_companies_krs_by_krs_public_aid_error_mapper,
-)
-from .get_companies_krs_by_krs_public_benefit_error import (
-    GetCompaniesKrsByKrsPublicBenefitErrorBody,
-    get_companies_krs_by_krs_public_benefit_error_mapper,
 )
 from .get_companies_krs_by_krs_real_estate_error import (
     GetCompaniesKrsByKrsRealEstateErrorBody,
@@ -147,10 +119,6 @@ from .get_companies_krs_by_krs_tenders_error import (
     GetCompaniesKrsByKrsTendersErrorBody,
     get_companies_krs_by_krs_tenders_error_mapper,
 )
-from .get_companies_krs_by_krs_transport_licenses_error import (
-    GetCompaniesKrsByKrsTransportLicensesErrorBody,
-    get_companies_krs_by_krs_transport_licenses_error_mapper,
-)
 from .get_companies_krs_by_krs_waste_registry_error import (
     GetCompaniesKrsByKrsWasteRegistryErrorBody,
     get_companies_krs_by_krs_waste_registry_error_mapper,
@@ -174,24 +142,19 @@ from .post_watchlist_krs_by_krs_error import PostWatchlistKrsByKrsErrorBody, pos
 __all__ = [
     "DeleteWatchlistKrsByKrsErrorBody",
     "GetCeidgNipByNipErrorBody",
-    "GetCeidgNipByNipFacilitiesErrorBody",
-    "GetCeidgNipByNipMarketEnvironmentErrorBody",
     "GetCeidgNipByNipNfzQueuesErrorBody",
     "GetCeidgNipByNipProcurementCounterpartiesErrorBody",
-    "GetCeidgNipByNipTransportLicensesErrorBody",
     "GetCeidgNipByNipWebsiteFactsErrorBody",
     "GetCompaniesCountErrorBody",
     "GetCompaniesErrorBody",
     "GetCompaniesExportErrorBody",
     "GetCompaniesKrsByKrsBeneficiariesErrorBody",
     "GetCompaniesKrsByKrsConnectionsErrorBody",
-    "GetCompaniesKrsByKrsCorporateTaxErrorBody",
     "GetCompaniesKrsByKrsCourtGazetteErrorBody",
     "GetCompaniesKrsByKrsEnergyLicensesErrorBody",
     "GetCompaniesKrsByKrsErrorBody",
     "GetCompaniesKrsByKrsEuFundsErrorBody",
     "GetCompaniesKrsByKrsEuGrantsErrorBody",
-    "GetCompaniesKrsByKrsFacilitiesErrorBody",
     "GetCompaniesKrsByKrsFilingTimelinessErrorBody",
     "GetCompaniesKrsByKrsFinancialDocumentsErrorBody",
     "GetCompaniesKrsByKrsFinancialLicensesErrorBody",
@@ -199,13 +162,11 @@ __all__ = [
     "GetCompaniesKrsByKrsGpwErrorBody",
     "GetCompaniesKrsByKrsGroupErrorBody",
     "GetCompaniesKrsByKrsInsolvencyErrorBody",
-    "GetCompaniesKrsByKrsMarketEnvironmentErrorBody",
     "GetCompaniesKrsByKrsNewsErrorBody",
     "GetCompaniesKrsByKrsNfzContractsErrorBody",
     "GetCompaniesKrsByKrsNfzQueuesErrorBody",
     "GetCompaniesKrsByKrsProcurementCounterpartiesErrorBody",
     "GetCompaniesKrsByKrsPublicAidErrorBody",
-    "GetCompaniesKrsByKrsPublicBenefitErrorBody",
     "GetCompaniesKrsByKrsRealEstateErrorBody",
     "GetCompaniesKrsByKrsSanctionsErrorBody",
     "GetCompaniesKrsByKrsSecuredLiabilitiesErrorBody",
@@ -213,7 +174,6 @@ __all__ = [
     "GetCompaniesKrsByKrsStatusErrorBody",
     "GetCompaniesKrsByKrsStructurePeopleErrorBody",
     "GetCompaniesKrsByKrsTendersErrorBody",
-    "GetCompaniesKrsByKrsTransportLicensesErrorBody",
     "GetCompaniesKrsByKrsWasteRegistryErrorBody",
     "GetCompaniesKrsByKrsWebsiteFactsErrorBody",
     "GetNewsErrorBody",
@@ -226,24 +186,19 @@ __all__ = [
     "PostWatchlistKrsByKrsErrorBody",
     "delete_watchlist_krs_by_krs_error_mapper",
     "get_ceidg_nip_by_nip_error_mapper",
-    "get_ceidg_nip_by_nip_facilities_error_mapper",
-    "get_ceidg_nip_by_nip_market_environment_error_mapper",
     "get_ceidg_nip_by_nip_nfz_queues_error_mapper",
     "get_ceidg_nip_by_nip_procurement_counterparties_error_mapper",
-    "get_ceidg_nip_by_nip_transport_licenses_error_mapper",
     "get_ceidg_nip_by_nip_website_facts_error_mapper",
     "get_companies_count_error_mapper",
     "get_companies_error_mapper",
     "get_companies_export_error_mapper",
     "get_companies_krs_by_krs_beneficiaries_error_mapper",
     "get_companies_krs_by_krs_connections_error_mapper",
-    "get_companies_krs_by_krs_corporate_tax_error_mapper",
     "get_companies_krs_by_krs_court_gazette_error_mapper",
     "get_companies_krs_by_krs_energy_licenses_error_mapper",
     "get_companies_krs_by_krs_error_mapper",
     "get_companies_krs_by_krs_eu_funds_error_mapper",
     "get_companies_krs_by_krs_eu_grants_error_mapper",
-    "get_companies_krs_by_krs_facilities_error_mapper",
     "get_companies_krs_by_krs_filing_timeliness_error_mapper",
     "get_companies_krs_by_krs_financial_documents_error_mapper",
     "get_companies_krs_by_krs_financial_licenses_error_mapper",
@@ -251,13 +206,11 @@ __all__ = [
     "get_companies_krs_by_krs_gpw_error_mapper",
     "get_companies_krs_by_krs_group_error_mapper",
     "get_companies_krs_by_krs_insolvency_error_mapper",
-    "get_companies_krs_by_krs_market_environment_error_mapper",
     "get_companies_krs_by_krs_news_error_mapper",
     "get_companies_krs_by_krs_nfz_contracts_error_mapper",
     "get_companies_krs_by_krs_nfz_queues_error_mapper",
     "get_companies_krs_by_krs_procurement_counterparties_error_mapper",
     "get_companies_krs_by_krs_public_aid_error_mapper",
-    "get_companies_krs_by_krs_public_benefit_error_mapper",
     "get_companies_krs_by_krs_real_estate_error_mapper",
     "get_companies_krs_by_krs_sanctions_error_mapper",
     "get_companies_krs_by_krs_secured_liabilities_error_mapper",
@@ -265,7 +218,6 @@ __all__ = [
     "get_companies_krs_by_krs_status_error_mapper",
     "get_companies_krs_by_krs_structure_people_error_mapper",
     "get_companies_krs_by_krs_tenders_error_mapper",
-    "get_companies_krs_by_krs_transport_licenses_error_mapper",
     "get_companies_krs_by_krs_waste_registry_error_mapper",
     "get_companies_krs_by_krs_website_facts_error_mapper",
     "get_news_error_mapper",

@@ -6,7 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
 from .change import Change, ChangeDict
-from .company1 import Company1, Company1Dict
+from .company_compabase_watchlist_api import CompanyCompabaseWatchlistApi, CompanyCompabaseWatchlistApiDict
 from .enums.event import EventOrStr
 
 
@@ -14,7 +14,9 @@ class WatchlistWebhookEvent(SdkBaseModel):
     """Payload POSTed to your webhook URL when a watched company changes."""
 
     event: EventOrStr
-    company: Company1
+    """Event type (also sent in the ``X-Compabase-Event`` header)."""
+
+    company: CompanyCompabaseWatchlistApi
     detected_at: RFC3339DateTime
     changes: Optional[list[Change]] = UNSET
     """Field-level changes, when the event has them."""
@@ -34,7 +36,7 @@ class WatchlistWebhookEvent(SdkBaseModel):
 
 class WatchlistWebhookEventDict(TypedDict):
     event: EventOrStr
-    company: Company1Dict
+    company: CompanyCompabaseWatchlistApiDict
     detected_at: RFC3339DateTime
     changes: NotRequired[list[ChangeDict]]
     registry: NotRequired[str]

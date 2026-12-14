@@ -27,9 +27,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /companies/krs/{krs}/financial-statements`
 - **Auth**: `api_key_auth` OR `bearer_auth`
-- **Signature**: `def get_companies_krs_by_krs_financial_statements(krs: str, *, lang: LangGetCompaniesKrsByKrsFinancialStatementsOrStr | None = None, currency: CurrencyGetCompaniesKrsByKrsFinancialStatementsOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_companies_krs_by_krs_financial_statements(krs: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `krs`
-- **Params**: `krs` — path · `lang` — query · `currency` — query
+- **Params**: `krs` — path
 - **Returns (parsed)**: `dict[str, Any]`
 - **Returns (raw)**: `ApiResult[dict[str, Any], GetCompaniesKrsByKrsFinancialStatementsErrorBody]`
 - **Error**: `GetCompaniesKrsByKrsFinancialStatementsErrorBody` — **Case A (typed)**
@@ -37,8 +37,6 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `LangGetCompaniesKrsByKrsFinancialStatementsOrStr` | `compabase/models/enums/lang_get_companies_krs_by_krs_financial_statements.py` |
-| `CurrencyGetCompaniesKrsByKrsFinancialStatementsOrStr` | `compabase/models/enums/currency_get_companies_krs_by_krs_financial_statements.py` |
 | `GetCompaniesKrsByKrsFinancialStatementsErrorBody` | `compabase/errors/get_companies_krs_by_krs_financial_statements_error.py` |
 | `ErrorResponse` | `compabase/models/error_response.py` |
 

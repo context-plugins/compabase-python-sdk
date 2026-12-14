@@ -169,7 +169,7 @@ Typed error bodies (the arms of a Case A alias) are ordinary models — no speci
 
 ```python
 try:
-    response = client.companies.get_ceidg_nip_by_nip("7712488697")
+    response = client.companies.get_ceidg_nip_by_nip("7712488697", locale=Locale.EN)
 except ApiError as e:
     # Case A — typed error: e.error is GetCeidgNipByNipErrorBody.
     match e.error:
@@ -201,11 +201,11 @@ except Exception as e:
     raise e
 ```
 
-**Raw (`.with_raw_response`) variants: present on every operation** — the same call returns `ApiResult` instead of raising, with the same body on `Failure.error`. Of **58 operations**, **52 are Case A (typed)** and **6 are Case B (raw)**.
+**Raw (`.with_raw_response`) variants: present on every operation** — the same call returns `ApiResult` instead of raising, with the same body on `Failure.error`. Of **45 operations**, **44 are Case A (typed)** and **1 is Case B (raw)**.
 
 ---
 
-## Operations — by controller (9 pages, 58 operations)
+## Operations — by controller (9 pages, 45 operations)
 
 Each links to a sub-page with one block per operation, headed by its full accessor path: the HTTP verb and route (for a mock, a raw request or a provider-side log — never reconstruct it from the method name), the sync parsed signature with its required positional parameters, each parameter's role and — where it differs — wire name, both return types, and its error case — **Case A** names the alias and the status each arm maps from, **Case B** names `RawError`. Every block also carries a **Type sources** table — every *generated* type it names, with the module that declares it. A runtime type — a file alias, a date/time or byte converter — is not listed there.
 
@@ -232,7 +232,7 @@ Sub-pages chunk per `###` block: each block is self-contained given the table ab
 | `client.health` | `Health` / `AsyncHealth` | 1 | [map/operations/health.md](map/operations/health.md) |
 | `client.news` | `News` / `AsyncNews` | 2 | [map/operations/news.md](map/operations/news.md) |
 | `client.persons` | `Persons` / `AsyncPersons` | 2 | [map/operations/persons.md](map/operations/persons.md) |
-| `client.registers` | `Registers` / `AsyncRegisters` | 35 | [map/operations/registers.md](map/operations/registers.md) |
+| `client.registers` | `Registers` / `AsyncRegisters` | 22 | [map/operations/registers.md](map/operations/registers.md) |
 | `client.tenders` | `Tenders` / `AsyncTenders` | 2 | [map/operations/tenders.md](map/operations/tenders.md) |
 | `client.usage` | `Usage` / `AsyncUsage` | 1 | [map/operations/usage.md](map/operations/usage.md) |
 | `client.watchlist` | `Watchlist` / `AsyncWatchlist` | 3 | [map/operations/watchlist.md](map/operations/watchlist.md) |
@@ -245,9 +245,9 @@ Sub-pages chunk per `###` block: each block is self-contained given the table ab
 
 | Group | Count | Directory (module = `<type_name>.py`) |
 | --- | --- | --- |
-| Models (`SdkBaseModel` pydantic classes) | 43 | `compabase/models/` |
-| Enums (`Enum` over `str` / `int`) — Python member names + wire values | 33 | `compabase/models/enums/` |
-| Error aliases (one per Case A operation) | 52 | `compabase/errors/` |
+| Models (`SdkBaseModel` pydantic classes) | 38 | `compabase/models/` |
+| Enums (`Enum` over `str` / `int`) — Python member names + wire values | 12 | `compabase/models/enums/` |
+| Error aliases (one per Case A operation) | 44 | `compabase/errors/` |
 
 Conventions: a model is a `SdkBaseModel` (pydantic) class; a field whose wire name differs from its Python name carries it as `Field(alias=…)` (`has_more` ↔ `"hasMore"`) — read the alias off the field rather than deriving it. An omittable field is annotated `Optional[T]` and defaults to `UNSET`, and one that may also be explicitly null is `OptionalNullable[T]`; both come from `core` and neither is `typing.Optional` — there is no `None` arm unless the spec declared the property nullable, so passing `None` to the first is a type error rather than a value that serializes.
 

@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .data_variant_zsmzsg import DataVariantZsmzsg, DataVariantZsmzsgDict
+from .data import Data, DataDict
 
 
 class ErrorResponseError(SdkBaseModel):
@@ -17,11 +17,12 @@ class ErrorResponseError(SdkBaseModel):
     message: str
     """Short error summary (same as statusMessage for most errors)."""
 
-    data: Optional[DataVariantZsmzsg] = UNSET
+    data: Optional[Data] = UNSET
+    """Domain error payload set by the handler."""
 
 
 class ErrorResponseErrorDict(TypedDict):
     status_code: int
     status_message: str
     message: str
-    data: NotRequired[DataVariantZsmzsgDict]
+    data: NotRequired[DataDict]

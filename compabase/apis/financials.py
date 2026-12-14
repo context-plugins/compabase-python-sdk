@@ -29,12 +29,6 @@ from ..errors.get_companies_krs_by_krs_statistics_error import (
     GetCompaniesKrsByKrsStatisticsErrorBody,
     get_companies_krs_by_krs_statistics_error_mapper,
 )
-from ..models.enums.currency_get_companies_krs_by_krs_financial_statements import (
-    CurrencyGetCompaniesKrsByKrsFinancialStatementsOrStr,
-)
-from ..models.enums.lang_get_companies_krs_by_krs_financial_statements import (
-    LangGetCompaniesKrsByKrsFinancialStatementsOrStr,
-)
 from ..server.server import Server
 
 
@@ -74,28 +68,15 @@ class Financials:
         )
 
     def get_companies_krs_by_krs_financial_statements(
-        self,
-        krs: str,
-        *,
-        lang: LangGetCompaniesKrsByKrsFinancialStatementsOrStr | None = None,
-        currency: CurrencyGetCompaniesKrsByKrsFinancialStatementsOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        self, krs: str, *, request_options: RequestOptionsOrDict | None = None
     ) -> dict[str, Any]:
         """Returns financial metrics only (without company profile or document files), grouped by statement year. Values
         include PLN/USD/EUR columns from ``entity_financial_metrics`` and structured ``esf_statement_lines`` when
         extracted. XML files are on the documents endpoint.
 
-        Every row has ``insights`` — the financial signals shown on the Compabase profile for that year and scope
-        (standalone or consolidated) — and ``metric_summaries`` — the sentences next to each statement line on the
-        profile (``revenue_total``, ``ebitda``, ``equity``, ``cash_and_equivalents``, …: value, y/y change and
-        structure). Plain text in ``lang``, amounts in ``currency``; empty when none.
-
         Args:
             krs: KRS input is normalized by stripping non-digits and left-padding to 10 digits. After normalization, KRS
                 must contain exactly 10 digits; otherwise request fails with ``400 INVALID_KRS``.
-            lang: Language of ``insights`` and ``metric_summaries``.
-            currency: Currency of amounts inside ``insights`` and ``metric_summaries`` (statement figures keep their
-                PLN/USD/EUR columns).
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -107,9 +88,7 @@ class Financials:
                 (120 requests per minute per key) or monthly quota exceeded. ``Retry-After`` says how many seconds to
                 wait before retrying. ``error`` is ``ErrorResponse | RawError``."""
         return unwrap(
-            self._with_raw_response.get_companies_krs_by_krs_financial_statements(
-                krs, lang=lang, currency=currency, request_options=request_options
-            ),
+            self._with_raw_response.get_companies_krs_by_krs_financial_statements(krs, request_options=request_options)
         )
 
     def get_companies_krs_by_krs_statistics(
@@ -185,28 +164,15 @@ class AsyncFinancials:
         )
 
     async def get_companies_krs_by_krs_financial_statements(
-        self,
-        krs: str,
-        *,
-        lang: LangGetCompaniesKrsByKrsFinancialStatementsOrStr | None = None,
-        currency: CurrencyGetCompaniesKrsByKrsFinancialStatementsOrStr | None = None,
-        request_options: AsyncRequestOptionsOrDict | None = None,
+        self, krs: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> dict[str, Any]:
         """Returns financial metrics only (without company profile or document files), grouped by statement year. Values
         include PLN/USD/EUR columns from ``entity_financial_metrics`` and structured ``esf_statement_lines`` when
         extracted. XML files are on the documents endpoint.
 
-        Every row has ``insights`` — the financial signals shown on the Compabase profile for that year and scope
-        (standalone or consolidated) — and ``metric_summaries`` — the sentences next to each statement line on the
-        profile (``revenue_total``, ``ebitda``, ``equity``, ``cash_and_equivalents``, …: value, y/y change and
-        structure). Plain text in ``lang``, amounts in ``currency``; empty when none.
-
         Args:
             krs: KRS input is normalized by stripping non-digits and left-padding to 10 digits. After normalization, KRS
                 must contain exactly 10 digits; otherwise request fails with ``400 INVALID_KRS``.
-            lang: Language of ``insights`` and ``metric_summaries``.
-            currency: Currency of amounts inside ``insights`` and ``metric_summaries`` (statement figures keep their
-                PLN/USD/EUR columns).
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -219,7 +185,7 @@ class AsyncFinancials:
                 wait before retrying. ``error`` is ``ErrorResponse | RawError``."""
         return unwrap(
             await self._with_raw_response.get_companies_krs_by_krs_financial_statements(
-                krs, lang=lang, currency=currency, request_options=request_options
+                krs, request_options=request_options
             ),
         )
 
@@ -293,28 +259,15 @@ class FinancialsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         )
 
     def get_companies_krs_by_krs_financial_statements(
-        self,
-        krs: str,
-        *,
-        lang: LangGetCompaniesKrsByKrsFinancialStatementsOrStr | None = None,
-        currency: CurrencyGetCompaniesKrsByKrsFinancialStatementsOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        self, krs: str, *, request_options: RequestOptionsOrDict | None = None
     ) -> ApiResult[dict[str, Any], GetCompaniesKrsByKrsFinancialStatementsErrorBody]:
         """Returns financial metrics only (without company profile or document files), grouped by statement year. Values
         include PLN/USD/EUR columns from ``entity_financial_metrics`` and structured ``esf_statement_lines`` when
         extracted. XML files are on the documents endpoint.
 
-        Every row has ``insights`` — the financial signals shown on the Compabase profile for that year and scope
-        (standalone or consolidated) — and ``metric_summaries`` — the sentences next to each statement line on the
-        profile (``revenue_total``, ``ebitda``, ``equity``, ``cash_and_equivalents``, …: value, y/y change and
-        structure). Plain text in ``lang``, amounts in ``currency``; empty when none.
-
         Args:
             krs: KRS input is normalized by stripping non-digits and left-padding to 10 digits. After normalization, KRS
                 must contain exactly 10 digits; otherwise request fails with ``400 INVALID_KRS``.
-            lang: Language of ``insights`` and ``metric_summaries``.
-            currency: Currency of amounts inside ``insights`` and ``metric_summaries`` (statement figures keep their
-                PLN/USD/EUR columns).
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -324,10 +277,6 @@ class FinancialsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             http_method="GET",
             url_template=self._server.default("/companies/krs/{krs}/financial-statements"),
             path_params=[param[str]("krs", krs)],
-            query_params=[
-                param[LangGetCompaniesKrsByKrsFinancialStatementsOrStr | None]("lang", lang),
-                param[CurrencyGetCompaniesKrsByKrsFinancialStatementsOrStr | None]("currency", currency),
-            ],
             auth_scheme=AnySchemes(self._auth.api_key_auth, self._auth.bearer_auth),
             decoder=json_decoder[dict[str, Any]],
             error_mapper=get_companies_krs_by_krs_financial_statements_error_mapper,
@@ -399,28 +348,15 @@ class AsyncFinancialsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def get_companies_krs_by_krs_financial_statements(
-        self,
-        krs: str,
-        *,
-        lang: LangGetCompaniesKrsByKrsFinancialStatementsOrStr | None = None,
-        currency: CurrencyGetCompaniesKrsByKrsFinancialStatementsOrStr | None = None,
-        request_options: AsyncRequestOptionsOrDict | None = None,
+        self, krs: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[dict[str, Any], GetCompaniesKrsByKrsFinancialStatementsErrorBody]:
         """Returns financial metrics only (without company profile or document files), grouped by statement year. Values
         include PLN/USD/EUR columns from ``entity_financial_metrics`` and structured ``esf_statement_lines`` when
         extracted. XML files are on the documents endpoint.
 
-        Every row has ``insights`` — the financial signals shown on the Compabase profile for that year and scope
-        (standalone or consolidated) — and ``metric_summaries`` — the sentences next to each statement line on the
-        profile (``revenue_total``, ``ebitda``, ``equity``, ``cash_and_equivalents``, …: value, y/y change and
-        structure). Plain text in ``lang``, amounts in ``currency``; empty when none.
-
         Args:
             krs: KRS input is normalized by stripping non-digits and left-padding to 10 digits. After normalization, KRS
                 must contain exactly 10 digits; otherwise request fails with ``400 INVALID_KRS``.
-            lang: Language of ``insights`` and ``metric_summaries``.
-            currency: Currency of amounts inside ``insights`` and ``metric_summaries`` (statement figures keep their
-                PLN/USD/EUR columns).
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -430,10 +366,6 @@ class AsyncFinancialsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             http_method="GET",
             url_template=self._server.default("/companies/krs/{krs}/financial-statements"),
             path_params=[param[str]("krs", krs)],
-            query_params=[
-                param[LangGetCompaniesKrsByKrsFinancialStatementsOrStr | None]("lang", lang),
-                param[CurrencyGetCompaniesKrsByKrsFinancialStatementsOrStr | None]("currency", currency),
-            ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_auth, self._auth.bearer_auth),
             decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_companies_krs_by_krs_financial_statements_error_mapper,

@@ -40,14 +40,12 @@ from ..errors.get_companies_krs_by_krs_structure_people_error import (
     GetCompaniesKrsByKrsStructurePeopleErrorBody,
     get_companies_krs_by_krs_structure_people_error_mapper,
 )
-from ..models.companies_export_response import CompaniesExportResponse
-from ..models.companies_response import CompaniesResponse
 from ..models.company_count_response import CompanyCountResponse
-from ..models.enums.currency_variant_thixfy import CurrencyVariantThixfyOrStr
-from ..models.enums.dir_get_companies import DirGetCompaniesOrStr
-from ..models.enums.lang_get_companies_krs_by_krs import LangGetCompaniesKrsByKrsOrStr
-from ..models.enums.locale_get_ceidg_nip_by_nip import LocaleGetCeidgNipByNipOrStr
-from ..models.enums.sort_get_companies import SortGetCompaniesOrStr
+from ..models.company_list_response import CompanyListResponse
+from ..models.enums.currency import Currency, CurrencyOrStr
+from ..models.enums.dir import Dir, DirOrStr
+from ..models.enums.locale import Locale, LocaleOrStr
+from ..models.enums.sort import SortOrStr
 from ..server.server import Server
 
 
@@ -56,11 +54,7 @@ class Companies:
         self._with_raw_response = CompaniesWithRawResponse(client, server, auth)
 
     def get_ceidg_nip_by_nip(
-        self,
-        nip: str,
-        *,
-        locale: LocaleGetCeidgNipByNipOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        self, nip: str, *, locale: LocaleOrStr | None = Locale.EN, request_options: RequestOptionsOrDict | None = None
     ) -> dict[str, Any]:
         """Sole-proprietor (CEIDG) profile by **NIP**. Subject to public CEIDG catalog visibility. Contact email/phone
         revealed for API-key auth when present and allowed. Personal owner fields follow the same RODO gating as the
@@ -104,7 +98,7 @@ class Companies:
         cursor: UUID | None = None,
         pkd: str | None = None,
         primary_only: bool | None = True,
-        currency: CurrencyVariantThixfyOrStr | None = None,
+        currency: CurrencyOrStr | None = Currency.PLN,
         voivodeship: str | None = None,
         postal_code: str | None = None,
         city: str | None = None,
@@ -140,10 +134,10 @@ class Companies:
         legal_form: str | None = None,
         has_email: bool | None = None,
         has_website: bool | None = None,
-        sort: SortGetCompaniesOrStr | None = None,
-        dir_: DirGetCompaniesOrStr | None = None,
+        sort: SortOrStr | None = None,
+        dir_: DirOrStr | None = Dir.DESC,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> CompaniesResponse:
+    ) -> CompanyListResponse:
         """Uses the same search dataset as the public site. Filters combine with **AND** where applicable.
 
         **Response:** ``data`` is one page of rows; ``pagination`` has ``limit``, ``offset``, ``total``, ``hasMore``,
@@ -352,7 +346,7 @@ class Companies:
         keywords: str | None = None,
         pkd: str | None = None,
         primary_only: bool | None = True,
-        currency: CurrencyVariantThixfyOrStr | None = None,
+        currency: CurrencyOrStr | None = Currency.PLN,
         voivodeship: str | None = None,
         postal_code: str | None = None,
         city: str | None = None,
@@ -550,7 +544,7 @@ class Companies:
         revenue_min: float | None = None,
         revenue_max: float | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> CompaniesExportResponse:
+    ) -> CompanyListResponse:
         """Same filters as ``GET /companies``, with page size up to **500** (vs 100 on the standard list). Contact
         emails are included when available. For large pulls, page with ``cursor`` (``cursor`` = last row ``entity_id``).
         Large ``offset`` values get slow. Each page consumes **1** monthly quota request.
@@ -625,11 +619,7 @@ class Companies:
         )
 
     def get_companies_krs_by_krs(
-        self,
-        krs: str,
-        *,
-        lang: LangGetCompaniesKrsByKrsOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        self, krs: str, *, request_options: RequestOptionsOrDict | None = None
     ) -> dict[str, Any]:
         """Returns full company profile addressed by **KRS** (Polish court registry number). Digits only; leading zeros
         are optional (normalized to 10 digits server-side).
@@ -637,8 +627,6 @@ class Companies:
         Integrations that only have a KRS number can call this directly. One request typically covers enrichment for a
         company. The payload includes:
         - ``company`` (identifiers, address, PKD, logo, capital),
-        - ``companyNiche`` (detailed industry in words, an AI classification of what the company actually does, in the
-            ``lang`` language: pl, en or de) and ``companyNaics`` (its 6-digit NAICS code),
         - ``details.contacts`` (email, phone, website, deliverability flags; email/phone revealed for API keys),
         - ``details.vat`` (VAT whitelist status + bank accounts when known),
         - ``details.filings`` / attributes / operational status,
@@ -646,8 +634,8 @@ class Companies:
         - ``financials.byYear`` (metrics + ``esf_statement_lines`` when present; XML files are on the documents
             endpoint),
         - ``krz`` (restructuring/insolvency proceedings summary),
-        - ``sanctions`` (sanctions and PEP screening of the company and its people; ``{ "entries": [] }`` when screened
-            with no matches; dedicated read is ``/companies/krs/{krs}/sanctions``),
+        - ``sanctions`` (MSWiA sanctions listing with measures and grounds; omitted when the company is not listed;
+            dedicated read is ``/companies/krs/{krs}/sanctions``),
         - ``sudop`` (public aid / de minimis when checked),
         - ``bzp`` (public procurement summary when present),
         - ``ure`` (URE energy concessions when checked),
@@ -662,9 +650,6 @@ class Companies:
         Args:
             krs: KRS input is normalized by stripping non-digits and left-padding to 10 digits. After normalization, KRS
                 must contain exactly 10 digits; otherwise request fails with ``400 INVALID_KRS``.
-            lang: Language of ``company_summary``, ``companyNiche`` and of translated labels (default pl for
-                ``company_summary``, en for ``companyNiche`` and labels). When the description is missing in that
-                language, ``company_summary`` falls back to en, pl, de.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -675,7 +660,7 @@ class Companies:
             ApiError: Resource not found. Invalid request parameters. Missing, invalid, or revoked API key. Rate limit
                 (120 requests per minute per key) or monthly quota exceeded. ``Retry-After`` says how many seconds to
                 wait before retrying. ``error`` is ``ErrorResponse | RawError``."""
-        return unwrap(self._with_raw_response.get_companies_krs_by_krs(krs, lang=lang, request_options=request_options))
+        return unwrap(self._with_raw_response.get_companies_krs_by_krs(krs, request_options=request_options))
 
     def get_companies_krs_by_krs_connections(
         self, krs: str, *, request_options: RequestOptionsOrDict | None = None
@@ -779,7 +764,7 @@ class AsyncCompanies:
         self,
         nip: str,
         *,
-        locale: LocaleGetCeidgNipByNipOrStr | None = None,
+        locale: LocaleOrStr | None = Locale.EN,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> dict[str, Any]:
         """Sole-proprietor (CEIDG) profile by **NIP**. Subject to public CEIDG catalog visibility. Contact email/phone
@@ -826,7 +811,7 @@ class AsyncCompanies:
         cursor: UUID | None = None,
         pkd: str | None = None,
         primary_only: bool | None = True,
-        currency: CurrencyVariantThixfyOrStr | None = None,
+        currency: CurrencyOrStr | None = Currency.PLN,
         voivodeship: str | None = None,
         postal_code: str | None = None,
         city: str | None = None,
@@ -862,10 +847,10 @@ class AsyncCompanies:
         legal_form: str | None = None,
         has_email: bool | None = None,
         has_website: bool | None = None,
-        sort: SortGetCompaniesOrStr | None = None,
-        dir_: DirGetCompaniesOrStr | None = None,
+        sort: SortOrStr | None = None,
+        dir_: DirOrStr | None = Dir.DESC,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> CompaniesResponse:
+    ) -> CompanyListResponse:
         """Uses the same search dataset as the public site. Filters combine with **AND** where applicable.
 
         **Response:** ``data`` is one page of rows; ``pagination`` has ``limit``, ``offset``, ``total``, ``hasMore``,
@@ -1074,7 +1059,7 @@ class AsyncCompanies:
         keywords: str | None = None,
         pkd: str | None = None,
         primary_only: bool | None = True,
-        currency: CurrencyVariantThixfyOrStr | None = None,
+        currency: CurrencyOrStr | None = Currency.PLN,
         voivodeship: str | None = None,
         postal_code: str | None = None,
         city: str | None = None,
@@ -1272,7 +1257,7 @@ class AsyncCompanies:
         revenue_min: float | None = None,
         revenue_max: float | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> CompaniesExportResponse:
+    ) -> CompanyListResponse:
         """Same filters as ``GET /companies``, with page size up to **500** (vs 100 on the standard list). Contact
         emails are included when available. For large pulls, page with ``cursor`` (``cursor`` = last row ``entity_id``).
         Large ``offset`` values get slow. Each page consumes **1** monthly quota request.
@@ -1347,11 +1332,7 @@ class AsyncCompanies:
         )
 
     async def get_companies_krs_by_krs(
-        self,
-        krs: str,
-        *,
-        lang: LangGetCompaniesKrsByKrsOrStr | None = None,
-        request_options: AsyncRequestOptionsOrDict | None = None,
+        self, krs: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> dict[str, Any]:
         """Returns full company profile addressed by **KRS** (Polish court registry number). Digits only; leading zeros
         are optional (normalized to 10 digits server-side).
@@ -1359,8 +1340,6 @@ class AsyncCompanies:
         Integrations that only have a KRS number can call this directly. One request typically covers enrichment for a
         company. The payload includes:
         - ``company`` (identifiers, address, PKD, logo, capital),
-        - ``companyNiche`` (detailed industry in words, an AI classification of what the company actually does, in the
-            ``lang`` language: pl, en or de) and ``companyNaics`` (its 6-digit NAICS code),
         - ``details.contacts`` (email, phone, website, deliverability flags; email/phone revealed for API keys),
         - ``details.vat`` (VAT whitelist status + bank accounts when known),
         - ``details.filings`` / attributes / operational status,
@@ -1368,8 +1347,8 @@ class AsyncCompanies:
         - ``financials.byYear`` (metrics + ``esf_statement_lines`` when present; XML files are on the documents
             endpoint),
         - ``krz`` (restructuring/insolvency proceedings summary),
-        - ``sanctions`` (sanctions and PEP screening of the company and its people; ``{ "entries": [] }`` when screened
-            with no matches; dedicated read is ``/companies/krs/{krs}/sanctions``),
+        - ``sanctions`` (MSWiA sanctions listing with measures and grounds; omitted when the company is not listed;
+            dedicated read is ``/companies/krs/{krs}/sanctions``),
         - ``sudop`` (public aid / de minimis when checked),
         - ``bzp`` (public procurement summary when present),
         - ``ure`` (URE energy concessions when checked),
@@ -1384,9 +1363,6 @@ class AsyncCompanies:
         Args:
             krs: KRS input is normalized by stripping non-digits and left-padding to 10 digits. After normalization, KRS
                 must contain exactly 10 digits; otherwise request fails with ``400 INVALID_KRS``.
-            lang: Language of ``company_summary``, ``companyNiche`` and of translated labels (default pl for
-                ``company_summary``, en for ``companyNiche`` and labels). When the description is missing in that
-                language, ``company_summary`` falls back to en, pl, de.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -1397,9 +1373,7 @@ class AsyncCompanies:
             ApiError: Resource not found. Invalid request parameters. Missing, invalid, or revoked API key. Rate limit
                 (120 requests per minute per key) or monthly quota exceeded. ``Retry-After`` says how many seconds to
                 wait before retrying. ``error`` is ``ErrorResponse | RawError``."""
-        return unwrap(
-            await self._with_raw_response.get_companies_krs_by_krs(krs, lang=lang, request_options=request_options)
-        )
+        return unwrap(await self._with_raw_response.get_companies_krs_by_krs(krs, request_options=request_options))
 
     async def get_companies_krs_by_krs_connections(
         self, krs: str, *, request_options: AsyncRequestOptionsOrDict | None = None
@@ -1503,11 +1477,7 @@ class AsyncCompanies:
 
 class CompaniesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def get_ceidg_nip_by_nip(
-        self,
-        nip: str,
-        *,
-        locale: LocaleGetCeidgNipByNipOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        self, nip: str, *, locale: LocaleOrStr | None = Locale.EN, request_options: RequestOptionsOrDict | None = None
     ) -> ApiResult[dict[str, Any], GetCeidgNipByNipErrorBody]:
         """Sole-proprietor (CEIDG) profile by **NIP**. Subject to public CEIDG catalog visibility. Contact email/phone
         revealed for API-key auth when present and allowed. Personal owner fields follow the same RODO gating as the
@@ -1538,7 +1508,7 @@ class CompaniesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             http_method="GET",
             url_template=self._server.default("/ceidg/nip/{nip}"),
             path_params=[param[str]("nip", nip)],
-            query_params=[param[LocaleGetCeidgNipByNipOrStr | None]("locale", locale)],
+            query_params=[param[LocaleOrStr | None]("locale", locale)],
             auth_scheme=AnySchemes(self._auth.api_key_auth, self._auth.bearer_auth),
             decoder=json_decoder[dict[str, Any]],
             error_mapper=get_ceidg_nip_by_nip_error_mapper,
@@ -1555,7 +1525,7 @@ class CompaniesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         cursor: UUID | None = None,
         pkd: str | None = None,
         primary_only: bool | None = True,
-        currency: CurrencyVariantThixfyOrStr | None = None,
+        currency: CurrencyOrStr | None = Currency.PLN,
         voivodeship: str | None = None,
         postal_code: str | None = None,
         city: str | None = None,
@@ -1591,10 +1561,10 @@ class CompaniesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         legal_form: str | None = None,
         has_email: bool | None = None,
         has_website: bool | None = None,
-        sort: SortGetCompaniesOrStr | None = None,
-        dir_: DirGetCompaniesOrStr | None = None,
+        sort: SortOrStr | None = None,
+        dir_: DirOrStr | None = Dir.DESC,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[CompaniesResponse, GetCompaniesErrorBody]:
+    ) -> ApiResult[CompanyListResponse, GetCompaniesErrorBody]:
         """Uses the same search dataset as the public site. Filters combine with **AND** where applicable.
 
         **Response:** ``data`` is one page of rows; ``pagination`` has ``limit``, ``offset``, ``total``, ``hasMore``,
@@ -1750,7 +1720,7 @@ class CompaniesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
                 param[UUID | None]("cursor", cursor),
                 param[str | None]("pkd", pkd),
                 param[bool | None]("primary_only", primary_only),
-                param[CurrencyVariantThixfyOrStr | None]("currency", currency),
+                param[CurrencyOrStr | None]("currency", currency),
                 param[str | None]("voivodeship", voivodeship),
                 param[str | None]("postal_code", postal_code),
                 param[str | None]("city", city),
@@ -1786,11 +1756,11 @@ class CompaniesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
                 param[str | None]("legal_form", legal_form),
                 param[bool | None]("has_email", has_email),
                 param[bool | None]("has_website", has_website),
-                param[SortGetCompaniesOrStr | None]("sort", sort),
-                param[DirGetCompaniesOrStr | None]("dir", dir_),
+                param[SortOrStr | None]("sort", sort),
+                param[DirOrStr | None]("dir", dir_),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_auth, self._auth.bearer_auth),
-            decoder=json_decoder[CompaniesResponse],
+            decoder=json_decoder[CompanyListResponse],
             error_mapper=get_companies_error_mapper,
             request_options=request_options,
         )
@@ -1802,7 +1772,7 @@ class CompaniesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         keywords: str | None = None,
         pkd: str | None = None,
         primary_only: bool | None = True,
-        currency: CurrencyVariantThixfyOrStr | None = None,
+        currency: CurrencyOrStr | None = Currency.PLN,
         voivodeship: str | None = None,
         postal_code: str | None = None,
         city: str | None = None,
@@ -1941,7 +1911,7 @@ class CompaniesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
                 param[str | None]("keywords", keywords),
                 param[str | None]("pkd", pkd),
                 param[bool | None]("primary_only", primary_only),
-                param[CurrencyVariantThixfyOrStr | None]("currency", currency),
+                param[CurrencyOrStr | None]("currency", currency),
                 param[str | None]("voivodeship", voivodeship),
                 param[str | None]("postal_code", postal_code),
                 param[str | None]("city", city),
@@ -2000,7 +1970,7 @@ class CompaniesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         revenue_min: float | None = None,
         revenue_max: float | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[CompaniesExportResponse, GetCompaniesExportErrorBody]:
+    ) -> ApiResult[CompanyListResponse, GetCompaniesExportErrorBody]:
         """Same filters as ``GET /companies``, with page size up to **500** (vs 100 on the standard list). Contact
         emails are included when available. For large pulls, page with ``cursor`` (``cursor`` = last row ``entity_id``).
         Large ``offset`` values get slow. Each page consumes **1** monthly quota request.
@@ -2069,17 +2039,13 @@ class CompaniesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
                 param[float | None]("revenue_max", revenue_max),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_auth, self._auth.bearer_auth),
-            decoder=json_decoder[CompaniesExportResponse],
+            decoder=json_decoder[CompanyListResponse],
             error_mapper=get_companies_export_error_mapper,
             request_options=request_options,
         )
 
     def get_companies_krs_by_krs(
-        self,
-        krs: str,
-        *,
-        lang: LangGetCompaniesKrsByKrsOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        self, krs: str, *, request_options: RequestOptionsOrDict | None = None
     ) -> ApiResult[dict[str, Any], GetCompaniesKrsByKrsErrorBody]:
         """Returns full company profile addressed by **KRS** (Polish court registry number). Digits only; leading zeros
         are optional (normalized to 10 digits server-side).
@@ -2087,8 +2053,6 @@ class CompaniesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         Integrations that only have a KRS number can call this directly. One request typically covers enrichment for a
         company. The payload includes:
         - ``company`` (identifiers, address, PKD, logo, capital),
-        - ``companyNiche`` (detailed industry in words, an AI classification of what the company actually does, in the
-            ``lang`` language: pl, en or de) and ``companyNaics`` (its 6-digit NAICS code),
         - ``details.contacts`` (email, phone, website, deliverability flags; email/phone revealed for API keys),
         - ``details.vat`` (VAT whitelist status + bank accounts when known),
         - ``details.filings`` / attributes / operational status,
@@ -2096,8 +2060,8 @@ class CompaniesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         - ``financials.byYear`` (metrics + ``esf_statement_lines`` when present; XML files are on the documents
             endpoint),
         - ``krz`` (restructuring/insolvency proceedings summary),
-        - ``sanctions`` (sanctions and PEP screening of the company and its people; ``{ "entries": [] }`` when screened
-            with no matches; dedicated read is ``/companies/krs/{krs}/sanctions``),
+        - ``sanctions`` (MSWiA sanctions listing with measures and grounds; omitted when the company is not listed;
+            dedicated read is ``/companies/krs/{krs}/sanctions``),
         - ``sudop`` (public aid / de minimis when checked),
         - ``bzp`` (public procurement summary when present),
         - ``ure`` (URE energy concessions when checked),
@@ -2112,9 +2076,6 @@ class CompaniesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         Args:
             krs: KRS input is normalized by stripping non-digits and left-padding to 10 digits. After normalization, KRS
                 must contain exactly 10 digits; otherwise request fails with ``400 INVALID_KRS``.
-            lang: Language of ``company_summary``, ``companyNiche`` and of translated labels (default pl for
-                ``company_summary``, en for ``companyNiche`` and labels). When the description is missing in that
-                language, ``company_summary`` falls back to en, pl, de.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -2124,7 +2085,6 @@ class CompaniesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             http_method="GET",
             url_template=self._server.default("/companies/krs/{krs}"),
             path_params=[param[str]("krs", krs)],
-            query_params=[param[LangGetCompaniesKrsByKrsOrStr | None]("lang", lang)],
             auth_scheme=AnySchemes(self._auth.api_key_auth, self._auth.bearer_auth),
             decoder=json_decoder[dict[str, Any]],
             error_mapper=get_companies_krs_by_krs_error_mapper,
@@ -2235,7 +2195,7 @@ class AsyncCompaniesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         self,
         nip: str,
         *,
-        locale: LocaleGetCeidgNipByNipOrStr | None = None,
+        locale: LocaleOrStr | None = Locale.EN,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[dict[str, Any], GetCeidgNipByNipErrorBody]:
         """Sole-proprietor (CEIDG) profile by **NIP**. Subject to public CEIDG catalog visibility. Contact email/phone
@@ -2267,7 +2227,7 @@ class AsyncCompaniesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             http_method="GET",
             url_template=self._server.default("/ceidg/nip/{nip}"),
             path_params=[param[str]("nip", nip)],
-            query_params=[param[LocaleGetCeidgNipByNipOrStr | None]("locale", locale)],
+            query_params=[param[LocaleOrStr | None]("locale", locale)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_auth, self._auth.bearer_auth),
             decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_ceidg_nip_by_nip_error_mapper,
@@ -2284,7 +2244,7 @@ class AsyncCompaniesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         cursor: UUID | None = None,
         pkd: str | None = None,
         primary_only: bool | None = True,
-        currency: CurrencyVariantThixfyOrStr | None = None,
+        currency: CurrencyOrStr | None = Currency.PLN,
         voivodeship: str | None = None,
         postal_code: str | None = None,
         city: str | None = None,
@@ -2320,10 +2280,10 @@ class AsyncCompaniesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         legal_form: str | None = None,
         has_email: bool | None = None,
         has_website: bool | None = None,
-        sort: SortGetCompaniesOrStr | None = None,
-        dir_: DirGetCompaniesOrStr | None = None,
+        sort: SortOrStr | None = None,
+        dir_: DirOrStr | None = Dir.DESC,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[CompaniesResponse, GetCompaniesErrorBody]:
+    ) -> ApiResult[CompanyListResponse, GetCompaniesErrorBody]:
         """Uses the same search dataset as the public site. Filters combine with **AND** where applicable.
 
         **Response:** ``data`` is one page of rows; ``pagination`` has ``limit``, ``offset``, ``total``, ``hasMore``,
@@ -2479,7 +2439,7 @@ class AsyncCompaniesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
                 param[UUID | None]("cursor", cursor),
                 param[str | None]("pkd", pkd),
                 param[bool | None]("primary_only", primary_only),
-                param[CurrencyVariantThixfyOrStr | None]("currency", currency),
+                param[CurrencyOrStr | None]("currency", currency),
                 param[str | None]("voivodeship", voivodeship),
                 param[str | None]("postal_code", postal_code),
                 param[str | None]("city", city),
@@ -2515,11 +2475,11 @@ class AsyncCompaniesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
                 param[str | None]("legal_form", legal_form),
                 param[bool | None]("has_email", has_email),
                 param[bool | None]("has_website", has_website),
-                param[SortGetCompaniesOrStr | None]("sort", sort),
-                param[DirGetCompaniesOrStr | None]("dir", dir_),
+                param[SortOrStr | None]("sort", sort),
+                param[DirOrStr | None]("dir", dir_),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_auth, self._auth.bearer_auth),
-            decoder=async_json_decoder[CompaniesResponse],
+            decoder=async_json_decoder[CompanyListResponse],
             error_mapper=get_companies_error_mapper,
             request_options=request_options,
         )
@@ -2531,7 +2491,7 @@ class AsyncCompaniesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         keywords: str | None = None,
         pkd: str | None = None,
         primary_only: bool | None = True,
-        currency: CurrencyVariantThixfyOrStr | None = None,
+        currency: CurrencyOrStr | None = Currency.PLN,
         voivodeship: str | None = None,
         postal_code: str | None = None,
         city: str | None = None,
@@ -2670,7 +2630,7 @@ class AsyncCompaniesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
                 param[str | None]("keywords", keywords),
                 param[str | None]("pkd", pkd),
                 param[bool | None]("primary_only", primary_only),
-                param[CurrencyVariantThixfyOrStr | None]("currency", currency),
+                param[CurrencyOrStr | None]("currency", currency),
                 param[str | None]("voivodeship", voivodeship),
                 param[str | None]("postal_code", postal_code),
                 param[str | None]("city", city),
@@ -2729,7 +2689,7 @@ class AsyncCompaniesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         revenue_min: float | None = None,
         revenue_max: float | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[CompaniesExportResponse, GetCompaniesExportErrorBody]:
+    ) -> ApiResult[CompanyListResponse, GetCompaniesExportErrorBody]:
         """Same filters as ``GET /companies``, with page size up to **500** (vs 100 on the standard list). Contact
         emails are included when available. For large pulls, page with ``cursor`` (``cursor`` = last row ``entity_id``).
         Large ``offset`` values get slow. Each page consumes **1** monthly quota request.
@@ -2798,17 +2758,13 @@ class AsyncCompaniesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
                 param[float | None]("revenue_max", revenue_max),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_auth, self._auth.bearer_auth),
-            decoder=async_json_decoder[CompaniesExportResponse],
+            decoder=async_json_decoder[CompanyListResponse],
             error_mapper=get_companies_export_error_mapper,
             request_options=request_options,
         )
 
     async def get_companies_krs_by_krs(
-        self,
-        krs: str,
-        *,
-        lang: LangGetCompaniesKrsByKrsOrStr | None = None,
-        request_options: AsyncRequestOptionsOrDict | None = None,
+        self, krs: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[dict[str, Any], GetCompaniesKrsByKrsErrorBody]:
         """Returns full company profile addressed by **KRS** (Polish court registry number). Digits only; leading zeros
         are optional (normalized to 10 digits server-side).
@@ -2816,8 +2772,6 @@ class AsyncCompaniesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         Integrations that only have a KRS number can call this directly. One request typically covers enrichment for a
         company. The payload includes:
         - ``company`` (identifiers, address, PKD, logo, capital),
-        - ``companyNiche`` (detailed industry in words, an AI classification of what the company actually does, in the
-            ``lang`` language: pl, en or de) and ``companyNaics`` (its 6-digit NAICS code),
         - ``details.contacts`` (email, phone, website, deliverability flags; email/phone revealed for API keys),
         - ``details.vat`` (VAT whitelist status + bank accounts when known),
         - ``details.filings`` / attributes / operational status,
@@ -2825,8 +2779,8 @@ class AsyncCompaniesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         - ``financials.byYear`` (metrics + ``esf_statement_lines`` when present; XML files are on the documents
             endpoint),
         - ``krz`` (restructuring/insolvency proceedings summary),
-        - ``sanctions`` (sanctions and PEP screening of the company and its people; ``{ "entries": [] }`` when screened
-            with no matches; dedicated read is ``/companies/krs/{krs}/sanctions``),
+        - ``sanctions`` (MSWiA sanctions listing with measures and grounds; omitted when the company is not listed;
+            dedicated read is ``/companies/krs/{krs}/sanctions``),
         - ``sudop`` (public aid / de minimis when checked),
         - ``bzp`` (public procurement summary when present),
         - ``ure`` (URE energy concessions when checked),
@@ -2841,9 +2795,6 @@ class AsyncCompaniesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         Args:
             krs: KRS input is normalized by stripping non-digits and left-padding to 10 digits. After normalization, KRS
                 must contain exactly 10 digits; otherwise request fails with ``400 INVALID_KRS``.
-            lang: Language of ``company_summary``, ``companyNiche`` and of translated labels (default pl for
-                ``company_summary``, en for ``companyNiche`` and labels). When the description is missing in that
-                language, ``company_summary`` falls back to en, pl, de.
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
@@ -2853,7 +2804,6 @@ class AsyncCompaniesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             http_method="GET",
             url_template=self._server.default("/companies/krs/{krs}"),
             path_params=[param[str]("krs", krs)],
-            query_params=[param[LangGetCompaniesKrsByKrsOrStr | None]("lang", lang)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_auth, self._auth.bearer_auth),
             decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_companies_krs_by_krs_error_mapper,
